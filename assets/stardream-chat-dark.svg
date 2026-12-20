@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="topLeft" cx="8%" cy="8%" r="42%">
+      <stop offset="0%" stop-color="#3b5bdb" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0c101b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topRight" cx="94%" cy="14%" r="40%">
+      <stop offset="0%" stop-color="#e0a94c" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0c101b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bottomRight" cx="90%" cy="92%" r="38%">
+      <stop offset="0%" stop-color="#7c5cdb" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0c101b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .s1 { animation: softTwinkle 6.5s ease-in-out infinite; }
+    .s2 { animation: softTwinkle 8.2s ease-in-out infinite 2s; }
+    @keyframes softTwinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.85; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .s1, .s2 { animation: none !important; }
+    }
+  </style>
+
+  <rect width="1600" height="1000" fill="#0c101b"/>
+  <rect width="1600" height="1000" fill="url(#topLeft)"/>
+  <rect width="1600" height="1000" fill="url(#topRight)"/>
+  <rect width="1600" height="1000" fill="url(#bottomRight)"/>
+
+  <g fill="none" stroke="#e0a94c" stroke-opacity="0.16" stroke-width="1">
+    <circle cx="1520" cy="110" r="240"/>
+    <circle cx="1520" cy="110" r="360" stroke-dasharray="5 12"/>
+    <circle cx="70" cy="920" r="260" stroke="#7cb7ff" stroke-opacity="0.14"/>
+  </g>
+
+  <g fill="#f2c97d">
+    <path class="s1" d="M1420 132 L1423 142 L1433 145 L1423 148 L1420 158 L1417 148 L1407 145 L1417 142 Z"/>
+    <path class="s2" d="M138 148 L140.5 156.5 L149 159 L140.5 161.5 L138 170 L135.5 161.5 L127 159 L135.5 156.5 Z"/>
+    <circle class="s1" cx="1496" cy="246" r="2.2"/>
+    <circle class="s2" cx="1312" cy="88" r="1.8"/>
+    <circle class="s1" cx="92" cy="264" r="1.8"/>
+    <circle class="s2" cx="152" cy="816" r="2.1"/>
+    <circle class="s1" cx="1464" cy="828" r="2.0"/>
+    <circle class="s2" cx="1348" cy="912" r="1.6"/>
+  </g>
+  <g fill="#9ec0ff">
+    <circle class="s2" cx="64" cy="78" r="1.6"/>
+    <circle class="s1" cx="228" cy="94" r="1.4"/>
+    <circle class="s2" cx="1548" cy="486" r="1.5"/>
+    <circle class="s1" cx="56" cy="542" r="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d1324"/>
+      <stop offset="52%" stop-color="#0c101b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <radialGradient id="nebulaGold" cx="50%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#e0a94c" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#c48a34" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0c101b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaIndigo" cx="18%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#3b5bdb" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0c101b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaViolet" cx="84%" cy="28%" r="34%">
+      <stop offset="0%" stop-color="#7c5cdb" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0c101b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbitArc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7cb7ff" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#e0a94c" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#f2c97d" stop-opacity="0.44"/>
+      <stop offset="80%" stop-color="#7cb7ff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#7cb7ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="starGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3d1"/>
+      <stop offset="100%" stop-color="#e0a94c"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .t1 { animation: twinkle 5.2s ease-in-out infinite; }
+    .t2 { animation: twinkle 6.8s ease-in-out infinite 1.4s; }
+    .t3 { animation: twinkle 4.6s ease-in-out infinite 0.7s; }
+    .t4 { animation: twinkle 7.4s ease-in-out infinite 2.2s; }
+    .drift { animation: drift 16s ease-in-out infinite alternate; transform-origin: 800px 260px; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.38; }
+      50% { opacity: 1; }
+    }
+    @keyframes drift {
+      0% { transform: translateY(0px) rotate(-0.6deg); }
+      100% { transform: translateY(-6px) rotate(0.6deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .t1, .t2, .t3, .t4, .drift { animation: none !important; }
+    }
+  </style>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#nebulaIndigo)"/>
+  <rect width="1600" height="900" fill="url(#nebulaViolet)"/>
+  <rect width="1600" height="900" fill="url(#nebulaGold)"/>
+
+  <g class="drift">
+    <ellipse cx="800" cy="240" rx="680" ry="185" fill="none" stroke="url(#orbitArc)" stroke-width="1.2" transform="rotate(-11 800 240)"/>
+    <ellipse cx="800" cy="240" rx="510" ry="132" fill="none" stroke="url(#orbitArc)" stroke-width="0.9" stroke-dasharray="6 10" transform="rotate(8 800 240)"/>
+    <circle cx="800" cy="240" r="210" fill="none" stroke="#e0a94c" stroke-opacity="0.1" stroke-width="1"/>
+  </g>
+
+  <g stroke="#e0a94c" stroke-opacity="0.22" stroke-width="1" fill="none">
+    <polyline points="210,180 310,132 420,178 498,118"/>
+    <polyline points="1115,126 1218,176 1326,136 1412,212"/>
+  </g>
+
+  <g fill="url(#starGold)">
+    <path class="t1" d="M310 116 L313 129 L326 132 L313 135 L310 148 L307 135 L294 132 L307 129 Z"/>
+    <path class="t2" d="M1218 158 L1221.5 172.5 L1236 176 L1221.5 179.5 L1218 194 L1214.5 179.5 L1200 176 L1214.5 172.5 Z"/>
+    <path class="t3" d="M800 72 L804 90 L822 94 L804 98 L800 116 L796 98 L778 94 L796 90 Z"/>
+    <path class="t4" d="M540 248 L542.5 257.5 L552 260 L542.5 262.5 L540 272 L537.5 262.5 L528 260 L537.5 257.5 Z"/>
+    <path class="t1" d="M1056 266 L1058.5 275.5 L1068 278 L1058.5 280.5 L1056 290 L1053.5 280.5 L1044 278 L1053.5 275.5 Z"/>
+  </g>
+
+  <g fill="#f2c97d">
+    <circle class="t2" cx="210" cy="180" r="2.6"/>
+    <circle class="t4" cx="420" cy="178" r="2.2"/>
+    <circle class="t1" cx="498" cy="118" r="2.8"/>
+    <circle class="t3" cx="1115" cy="126" r="2.4"/>
+    <circle class="t1" cx="1326" cy="136" r="2.5"/>
+    <circle class="t2" cx="1412" cy="212" r="2.1"/>
+    <circle class="t4" cx="660" cy="148" r="1.8"/>
+    <circle class="t2" cx="942" cy="142" r="2.0"/>
+    <circle class="t3" cx="134" cy="96" r="1.7"/>
+    <circle class="t1" cx="1496" cy="108" r="1.9"/>
+  </g>
+
+  <g fill="#a9c6ff">
+    <circle class="t3" cx="164" cy="286" r="1.8"/>
+    <circle class="t1" cx="372" cy="76" r="1.6"/>
+    <circle class="t4" cx="602" cy="64" r="1.5"/>
+    <circle class="t2" cx="984" cy="72" r="1.7"/>
+    <circle class="t3" cx="1284" cy="296" r="1.8"/>
+    <circle class="t1" cx="1468" cy="318" r="1.5"/>
+    <circle class="t4" cx="268" cy="356" r="1.4"/>
+    <circle class="t2" cx="1142" cy="348" r="1.4"/>
+    <circle class="t3" cx="72" cy="204" r="1.3"/>
+    <circle class="t1" cx="1544" cy="240" r="1.4"/>
+  </g>
+</svg>

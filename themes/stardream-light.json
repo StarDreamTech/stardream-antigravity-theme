@@ -1,0 +1,57 @@
+{
+  "id": "stardream-light",
+  "label": "星梦 StarDream",
+  "mode": "light",
+  "seeds": {
+    "background": "#f8f4eb",
+    "foreground": "#1c2233",
+    "primary": "#9c6512",
+    "primaryForeground": "#fffdf8",
+    "codeForeground": "#8c5210",
+    "sidebar": "#f1ebde",
+    "card": "#fffdf8",
+    "homeGlow": "#c98f2e26",
+    "border": "#1c22331c",
+    "cardBorder": "#9c651226",
+    "link": "#1f5bb8",
+    "success": "#16794f",
+    "warning": "#9e5d09",
+    "error": "#c4333b",
+    "sidebarStrong": "#e8e0cf",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#1c223338",
+    "cardBorderStrong": "#9c651247"
+  },
+  "syntax": {
+    "comment": "#6d7588",
+    "punctuation": "#5a6378",
+    "property": "#1f5bb8",
+    "deleted": "#c4333b",
+    "inserted": "#16794f",
+    "tag": "#b04b19",
+    "constant": "#8c5210",
+    "number": "#a64d14",
+    "string": "#196e4d",
+    "attrName": "#8c5210",
+    "builtin": "#0f6e80",
+    "operator": "#4a5368",
+    "variable": "#1c2233",
+    "attrValue": "#196e4d",
+    "keyword": "#6c3db8",
+    "function": "#1f5bb8",
+    "className": "#8c5210",
+    "regex": "#a82b5c"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/stardream-home-light.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    },
+    "chat": {
+      "src": "assets/stardream-chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.22
+    }
+  }
+}

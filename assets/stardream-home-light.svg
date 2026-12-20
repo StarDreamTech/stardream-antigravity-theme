@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="paper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3ead7"/>
+      <stop offset="55%" stop-color="#f8f4eb"/>
+      <stop offset="100%" stop-color="#f8f4eb"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="16%" r="46%">
+      <stop offset="0%" stop-color="#d99f38" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#e8c87e" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#f8f4eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dawnBlue" cx="18%" cy="20%" r="34%">
+      <stop offset="0%" stop-color="#4e79c4" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#f8f4eb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arcLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9c6512" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#9c6512" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#c48a28" stop-opacity="0.34"/>
+      <stop offset="80%" stop-color="#3c67a8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#3c67a8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .l1 { animation: shimmer 5.8s ease-in-out infinite; }
+    .l2 { animation: shimmer 7.2s ease-in-out infinite 1.6s; }
+    .l3 { animation: shimmer 6.4s ease-in-out infinite 0.8s; }
+    .driftL { animation: driftL 18s ease-in-out infinite alternate; transform-origin: 800px 250px; }
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.42; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes driftL {
+      0% { transform: translateY(0px) rotate(-0.5deg); }
+      100% { transform: translateY(-5px) rotate(0.5deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .l1, .l2, .l3, .driftL { animation: none !important; }
+    }
+  </style>
+
+  <rect width="1600" height="900" fill="url(#paper)"/>
+  <rect width="1600" height="900" fill="url(#dawnBlue)"/>
+  <rect width="1600" height="900" fill="url(#sunGlow)"/>
+
+  <g class="driftL">
+    <ellipse cx="800" cy="240" rx="680" ry="180" fill="none" stroke="url(#arcLight)" stroke-width="1.2" transform="rotate(-10 800 240)"/>
+    <ellipse cx="800" cy="240" rx="500" ry="130" fill="none" stroke="url(#arcLight)" stroke-width="0.9" stroke-dasharray="6 10" transform="rotate(8 800 240)"/>
+    <circle cx="800" cy="240" r="205" fill="none" stroke="#9c6512" stroke-opacity="0.1" stroke-width="1"/>
+  </g>
+
+  <g stroke="#9c6512" stroke-opacity="0.18" stroke-width="1" fill="none">
+    <polyline points="220,178 318,132 426,174 504,118"/>
+    <polyline points="1108,128 1212,174 1320,136 1408,208"/>
+  </g>
+
+  <g fill="#b57a1c">
+    <path class="l1" d="M318 118 L321 129 L332 132 L321 135 L318 146 L315 135 L304 132 L315 129 Z"/>
+    <path class="l2" d="M1212 158 L1215 171 L1228 174 L1215 177 L1212 190 L1209 177 L1196 174 L1209 171 Z"/>
+    <path class="l3" d="M800 78 L803.5 93 L818.5 96.5 L803.5 100 L800 115 L796.5 100 L781.5 96.5 L796.5 93 Z"/>
+    <path class="l2" d="M542 252 L544 260 L552 262 L544 264 L542 272 L540 264 L532 262 L540 260 Z"/>
+    <path class="l1" d="M1060 264 L1062 272 L1070 274 L1062 276 L1060 284 L1058 276 L1050 274 L1058 272 Z"/>
+  </g>
+
+  <g fill="#9c6512" fill-opacity="0.7">
+    <circle class="l2" cx="220" cy="178" r="2.3"/>
+    <circle class="l3" cx="426" cy="174" r="2.0"/>
+    <circle class="l1" cx="504" cy="118" r="2.5"/>
+    <circle class="l2" cx="1108" cy="128" r="2.2"/>
+    <circle class="l1" cx="1320" cy="136" r="2.3"/>
+    <circle class="l3" cx="1408" cy="208" r="2.0"/>
+  </g>
+</svg>
