@@ -2,32 +2,38 @@
 
 > 让梦想像星星一样闪亮。
 
-**星梦科技（StarDreamTech）** 官方 [Antigravity](https://antigravity.google) 主题插件，提供深色「深空星夜」与浅色「星笺晨纸」双模式配色、全套代码高亮与原生动态星辰 SVG 壁纸。
+星梦科技（StarDreamTech）为 [Antigravity](https://antigravity.google) 设计的明暗主题。选择一次 `星梦 StarDream`，就能跟随系统切换同一座山谷的昼夜风景。
 
-## 特色
+- **深空星夜**。青紫极光掠过观星台，星座在弦月旁闪烁。深紫侧栏搭配靛蓝消息卡片，冰蓝标出链接，琥珀色标出行内代码。
+- **星笺晨纸**。薄云和飞鸟掠过晨光中的雪峰。雾蓝侧栏衬托暖白纸面，杏色消息卡片搭配陶红按钮。
 
-- **双模式同预设**：深色 / 浅色共用 `星梦 StarDream` 预设名称，跟随系统或手动一键切换。
-- **星梦品牌配色**：
-  - **深色（深空星夜）**：深靛蓝夜空底色 `#0c101b` + 暖米白文字 `#ece7dc` + 琥珀星金主色 `#e0a94c`。
-  - **浅色（星笺晨纸）**：温润暖白纸感 `#f8f4eb` + 深曜蓝文字 `#1c2233` + 锻金主色 `#9c6512`。
-- **对比度校验**：正文与主按钮满足 WCAG AA `>= 4.5:1`，强调色、链接、状态色与代码注释满足 `>= 3:1`。
-- **轻量动态 SVG 壁纸**：首页与对话区均配备纯 CSS `@keyframes` 星辰轨道壁纸（无脚本、无外链，遵循 `prefers-reduced-motion: reduce`）；对话区采用低透明度边缘构图，不干扰正文阅读。
+## 对话与首页
+
+对话页把日月和观星台放在两侧。阅读栏有独立的渐变底色，打开侧面板时跟随正文移动。首页展示湖面和山谷全景。壁纸使用内嵌 CSS 动画，遵循系统的「减少动态效果」设置，无需脚本或外部素材。
+
+下图用插件的 SVG 和配色模拟界面，左侧为深色，右侧为浅色。实际布局随窗口大小和客户端版本而变化。
+
+![深浅两种模式下的对话、代码和输入框](previews/chat.png)
+
+![深浅两种模式下的首页山谷全景](previews/home.png)
 
 ## 配色速览
 
+正文在基础背景、普通和强对比度卡片上的最低对比度为 11.89∶1，主按钮文字最低为 5.77∶1。两套配色各提供 18 类代码高亮。
+
 | Token | 深色（Dark） | 浅色（Light） |
 | --- | --- | --- |
-| `background` | `#0c101b` | `#f8f4eb` |
-| `sidebar` | `#090d16` | `#f1ebde` |
-| `card` | `#141b2d` | `#fffdf8` |
-| `foreground` | `#ece7dc` | `#1c2233` |
-| `primary` | `#e0a94c` | `#9c6512` |
-| `primaryForeground` | `#0c101b` | `#fffdf8` |
-| `codeForeground` | `#f2c97d` | `#8c5210` |
-| `link` | `#7cb7ff` | `#1f5bb8` |
-| `success` | `#56d39a` | `#16794f` |
-| `warning` | `#f0b85c` | `#9e5d09` |
-| `error` | `#f27474` | `#c4333b` |
+| `background` | `#10152e` | `#fffaf1` |
+| `sidebar` | `#15112b` | `#e7edfc` |
+| `card` | `#242e53` | `#fff0df` |
+| `foreground` | `#f2f2ff` | `#212844` |
+| `primary` | `#ffca78` | `#a34a19` |
+| `primaryForeground` | `#231930` | `#fffcf4` |
+| `codeForeground` | `#ffce8a` | `#98430e` |
+| `link` | `#7de4ff` | `#006380` |
+| `success` | `#67e6b2` | `#00684e` |
+| `warning` | `#ffb46b` | `#934805` |
+| `error` | `#ff91a6` | `#b32249` |
 
 ## 安装
 
@@ -47,26 +53,12 @@ git clone https://github.com/StarDreamTech/stardream-antigravity-theme.git "$env
 
 1. 打开 Antigravity 的 **Customizations / Plugins** 页面，找到 **星梦 StarDream Theme** 并确保已启用。
 2. 在 **Themes** 卡片上点击 **Apply**（或前往 **Settings > Appearance > Preset** 选择 `星梦 StarDream`）。
-3. 打开 **New chat** / 首页或任意对话窗口即可看到动态星辰壁纸效果。
+3. 打开 **New chat** / 首页或任意对话窗口即可看到山谷的昼夜景色。
 4. 随时可在 **Settings > Appearance > Preset** 切换回 `Default`。
 
-## 目录结构
+## 主题文件
 
-```text
-stardream-theme/
-├── plugin.json
-├── themes/
-│   ├── stardream-dark.json
-│   └── stardream-light.json
-├── assets/
-│   ├── logo.svg
-│   ├── stardream-home-dark.svg
-│   ├── stardream-chat-dark.svg
-│   ├── stardream-home-light.svg
-│   └── stardream-chat-light.svg
-├── LICENSE
-└── README.md
-```
+`themes/` 保存配色、语法高亮和各层壁纸的透明度。`assets/` 里的 `home`、`chat` 和 `column` 分别对应首页全景、对话风景和阅读栏底色。`previews/` 中的预览图仅用于说明。
 
 ## License
 

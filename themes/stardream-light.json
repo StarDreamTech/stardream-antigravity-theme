@@ -3,55 +3,60 @@
   "label": "星梦 StarDream",
   "mode": "light",
   "seeds": {
-    "background": "#f8f4eb",
-    "foreground": "#1c2233",
-    "primary": "#9c6512",
-    "primaryForeground": "#fffdf8",
-    "codeForeground": "#8c5210",
-    "sidebar": "#f1ebde",
-    "card": "#fffdf8",
-    "homeGlow": "#c98f2e26",
-    "border": "#1c22331c",
-    "cardBorder": "#9c651226",
-    "link": "#1f5bb8",
-    "success": "#16794f",
-    "warning": "#9e5d09",
-    "error": "#c4333b",
-    "sidebarStrong": "#e8e0cf",
+    "background": "#fffaf1",
+    "foreground": "#212844",
+    "primary": "#a34a19",
+    "primaryForeground": "#fffcf4",
+    "codeForeground": "#98430e",
+    "sidebar": "#e7edfc",
+    "card": "#fff0df",
+    "homeGlow": "#ffa76047",
+    "border": "#5369a441",
+    "cardBorder": "#b867305c",
+    "link": "#006380",
+    "success": "#00684e",
+    "warning": "#934805",
+    "error": "#b32249",
+    "sidebarStrong": "#d8e1fa",
     "cardStrong": "#ffffff",
-    "borderStrong": "#1c223338",
-    "cardBorderStrong": "#9c651247"
+    "borderStrong": "#46588b80",
+    "cardBorderStrong": "#9a471d90"
   },
   "syntax": {
-    "comment": "#6d7588",
-    "punctuation": "#5a6378",
-    "property": "#1f5bb8",
-    "deleted": "#c4333b",
-    "inserted": "#16794f",
-    "tag": "#b04b19",
-    "constant": "#8c5210",
-    "number": "#a64d14",
-    "string": "#196e4d",
-    "attrName": "#8c5210",
-    "builtin": "#0f6e80",
-    "operator": "#4a5368",
-    "variable": "#1c2233",
-    "attrValue": "#196e4d",
-    "keyword": "#6c3db8",
-    "function": "#1f5bb8",
-    "className": "#8c5210",
-    "regex": "#a82b5c"
+    "comment": "#606884",
+    "punctuation": "#4d5775",
+    "property": "#1455a6",
+    "deleted": "#b32249",
+    "inserted": "#00684e",
+    "tag": "#a72e55",
+    "constant": "#954109",
+    "number": "#ab3e19",
+    "string": "#06644b",
+    "attrName": "#6a49a1",
+    "builtin": "#006370",
+    "operator": "#59367f",
+    "variable": "#212844",
+    "attrValue": "#196432",
+    "keyword": "#7731a2",
+    "function": "#1750aa",
+    "className": "#844906",
+    "regex": "#a21a67"
   },
   "wallpapers": {
     "home": {
       "src": "assets/stardream-home-light.svg",
       "rendering": "auto",
-      "opacity": 0.9
+      "opacity": 1
     },
     "chat": {
       "src": "assets/stardream-chat-light.svg",
       "rendering": "auto",
-      "opacity": 0.22
+      "opacity": 0.79
+    },
+    "chatColumn": {
+      "src": "assets/stardream-column-light.svg",
+      "rendering": "auto",
+      "opacity": 0.78
     }
   }
 }
