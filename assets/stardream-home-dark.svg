@@ -124,34 +124,23 @@
     </linearGradient>
   </defs>
   <style>
-    /* The outer group fixes the position while rays and glow grow together. */
+    /* One shared cycle with spaced peaks prevents simultaneous flares. */
     @keyframes flash {
-      0%, 100% { opacity: .28; transform: scale(.52) }
-      7%  { opacity: .53; transform: scale(.74) }
-      13% { opacity: 1; transform: scale(1.68) }
-      20% { opacity: .92; transform: scale(1.33) }
-      38% { opacity: .53; transform: scale(.83) }
-      66% { opacity: .2; transform: scale(.48) }
-      83% { opacity: .43; transform: scale(.68) }
+      0%, 16%, 100% { opacity: .54; transform: scale(.72) }
+      3% { opacity: .71; transform: scale(.86) }
+      6% { opacity: 1; transform: scale(1.52) }
+      9% { opacity: .88; transform: scale(1.12) }
     }
-    .flash { animation: flash var(--period) ease-in-out var(--phase) infinite }
+    .flash { animation: flash 6s ease-in-out var(--phase) infinite }
 
     @keyframes shimmer {
-      0%, 100% { opacity: .31; transform: scale(.67) }
-      48% { opacity: 1; transform: scale(1.14) }
+      0%, 100% { opacity: .48; transform: scale(.75) }
+      48% { opacity: .92; transform: scale(1.04) }
     }
     .pulse { animation: shimmer var(--period) ease-in-out var(--phase) infinite }
 
-    @keyframes glint {
-      0%, 100% { opacity: .17 }
-      18% { opacity: 1 }
-      44% { opacity: .39 }
-      70% { opacity: .65 }
-    }
-    .glint { animation: glint var(--period) ease-in-out var(--phase) infinite }
-
     @keyframes twinkle {
-      0%, 100% { opacity: .32 }
+      0%, 100% { opacity: .39 }
       44% { opacity: 1 }
       72% { opacity: .67 }
     }
@@ -262,7 +251,7 @@
       <path opacity=".62" d="M-8 30 L-24 14 L-6 29 L-4 8 L-4 29 L21 16 L-3 31 L9 42 L-6 33 L-9 42 L-8 33 L-22 36Z"/>
       <circle cx="-6" cy="31" r="2.8"/>
     </g>
-    <g transform="translate(62 -52) scale(0.76)"><use href="#goldStar" class="flash" style="--period: 4.04s; --phase: -2.95s"/></g>
+    <use href="#goldStar" transform="translate(62 -52) scale(0.57)" opacity=".64"/>
     <use href="#star" transform="translate(75 -29) scale(.38)" fill="#fffee4"/>
     <use href="#star" transform="translate(-93 0) scale(.82)" fill="#ffe5ad"/>
   </g>
@@ -273,14 +262,14 @@
       <path stroke-width="2" stroke-opacity="0.72" d="M643 161h.1 M179 52h.1 M1138 270h.1 M338 249h.1 M204 49h.1 M1582 59h.1 M1461 271h.1 M1567 170h.1 M374 135h.1 M198 257h.1 M1430 46h.1 M535 71h.1 M98 223h.1 M800 116h.1 M808 21h.1 M1143 57h.1 M1039 98h.1"/>
       <path stroke-width="2.9" stroke-opacity="0.83" d="M736 50h.1 M1023 15h.1 M324 180h.1 M733 256h.1 M313 137h.1 M417 224h.1 M1379 148h.1 M839 142h.1"/>
     </g>
-    <g class="glint" style="--period: 1.68s; --phase: -1.25s">
+    <g opacity=".78">
       <path stroke-width="1.3" stroke-opacity="0.56" d="M1406 134h.1 M706 144h.1 M1071 71h.1 M552 84h.1 M368 59h.1 M1116 78h.1 M82 225h.1 M340 127h.1 M547 20h.1 M923 204h.1 M408 24h.1 M203 181h.1 M1471 194h.1 M463 31h.1 M1406 230h.1 M102 29h.1 M623 57h.1 M497 94h.1 M444 205h.1 M973 194h.1 M1036 81h.1 M694 12h.1 M1350 35h.1 M1307 37h.1 M141 49h.1 M7 80h.1 M1361 224h.1 M179 246h.1 M1532 20h.1 M1331 156h.1 M430 233h.1 M940 219h.1 M624 164h.1 M479 36h.1"/>
       <path stroke-width="2" stroke-opacity="0.72" d="M1286 268h.1 M907 20h.1 M1077 193h.1 M515 116h.1 M638 19h.1 M994 32h.1 M722 116h.1 M116 174h.1 M1168 214h.1 M57 90h.1 M1510 234h.1 M219 204h.1 M1280 215h.1 M456 16h.1 M1046 190h.1 M1312 175h.1 M1400 260h.1"/>
       <circle cx="1390" cy="108" r="8" fill="url(#starlight)" stroke="none"/>
       <circle cx="344" cy="154" r="8" fill="url(#starlight)" stroke="none"/>
       <path stroke-width="2.9" stroke-opacity="0.83" d="M417 158h.1 M1444 11h.1 M1390 108h.1 M230 145h.1 M344 154h.1 M1492 260h.1 M1220 125h.1"/>
     </g>
-    <g class="glint" style="--period: 2.46s; --phase: -3.1s">
+    <g opacity=".78">
       <path stroke-width="1.3" stroke-opacity="0.56" d="M409 16h.1 M440 196h.1 M805 117h.1 M943 105h.1 M736 270h.1 M109 228h.1 M1254 226h.1 M1006 213h.1 M208 172h.1 M580 171h.1 M971 156h.1 M566 265h.1 M1431 219h.1 M36 106h.1 M1395 219h.1 M80 251h.1 M863 196h.1 M1480 57h.1 M1415 237h.1 M1394 162h.1 M100 154h.1 M476 196h.1 M545 64h.1 M714 189h.1 M199 147h.1 M1074 10h.1 M480 130h.1 M934 216h.1 M1310 116h.1 M794 252h.1 M1528 215h.1 M322 19h.1 M515 109h.1 M1580 154h.1"/>
       <path stroke-width="2" stroke-opacity="0.72" d="M915 269h.1 M1262 94h.1 M649 84h.1 M38 234h.1 M1055 225h.1 M539 85h.1 M40 189h.1 M1265 222h.1 M258 83h.1 M932 9h.1 M242 75h.1 M533 153h.1 M503 12h.1 M216 160h.1 M1473 99h.1 M190 97h.1 M1002 106h.1"/>
       <circle cx="788" cy="6" r="8" fill="url(#starlight)" stroke="none"/>
@@ -310,15 +299,8 @@
       <path stroke-width="2.9" stroke-opacity="0.83" d="M832 167h.1 M801 192h.1 M1480 75h.1 M1515 49h.1 M914 256h.1 M448 262h.1 M794 167h.1 M1545 97h.1"/>
     </g>
   </g>
-  <g transform="translate(417 158) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.17s; --phase: -1.83s"/></g>
-  <g transform="translate(1220 125) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.75s; --phase: -0.91s"/></g>
-  <g transform="translate(272 134) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.6s; --phase: -1.25s"/></g>
-  <g transform="translate(711 203) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.45s; --phase: -0.07s"/></g>
-  <g transform="translate(484 34) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.21s; --phase: -1.30s"/></g>
-  <g transform="translate(635 181) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.71s; --phase: -1.59s"/></g>
-  <g transform="translate(914 256) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.3s; --phase: -1.82s"/></g>
-  <g transform="translate(1480 75) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.83s; --phase: -1.25s"/></g>
-  <g transform="translate(794 167) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.51s; --phase: -0.46s"/></g>
+  <g transform="translate(1220 125) scale(1)"><use href="#iceStar" class="flash" style="--phase: -5.130s"/></g>
+  <g transform="translate(484 34) scale(1)"><use href="#iceStar" class="flash" style="--phase: -3.210s"/></g>
   <path fill="none" d="M454 87 502 142 585 115 634 138 651 91 735 42" stroke="#fff6c9" stroke-width="1" opacity="0.5"/>
   <circle cx="454" cy="87" r="2.2" fill="#ffe8b3"/>
   <circle cx="502" cy="142" r="2.2" fill="#ffe8b3"/>
@@ -332,13 +314,13 @@
   <circle cx="1475" cy="105" r="2.2" fill="#ffe8b3"/>
   <circle cx="1522" cy="179" r="2.2" fill="#ffe8b3"/>
   <g transform="translate(92 133) scale(0.75)"><use href="#goldStar" class="pulse" style="--period: 4.6s; --phase: -0.71s"/></g>
-  <g transform="translate(352 119) scale(1.05)"><use href="#goldStar" class="flash" style="--period: 2.95s; --phase: -0.22s"/></g>
+  <g transform="translate(352 119) scale(1.05)"><use href="#goldStar" class="flash" style="--phase: -0.010s"/></g>
   <g transform="translate(502 142) scale(0.9)"><use href="#goldStar" class="pulse" style="--period: 4.2s; --phase: -1.07s"/></g>
-  <g transform="translate(651 91) scale(0.86)"><use href="#goldStar" class="flash" style="--period: 3.6s; --phase: -2.02s"/></g>
-  <g transform="translate(841 174) scale(1.02)"><use href="#goldStar" class="flash" style="--period: 3.18s; --phase: -2.45s"/></g>
+  <g transform="translate(651 91) scale(0.86)"><use href="#goldStar" class="flash" style="--phase: -1.090s"/></g>
+  <g transform="translate(841 174) scale(1.02)"><use href="#goldStar" class="flash" style="--phase: -4.040s"/></g>
   <g transform="translate(994 73) scale(0.88)"><use href="#goldStar" class="pulse" style="--period: 5.2s; --phase: -4.60s"/></g>
-  <g transform="translate(1126 231) scale(0.75)"><use href="#goldStar" class="flash" style="--period: 3.8s; --phase: -1.71s"/></g>
-  <g transform="translate(1358 149) scale(1.04)"><use href="#goldStar" class="flash" style="--period: 2.68s; --phase: -2.42s"/></g>
+  <use href="#goldStar" transform="translate(1126 231) scale(0.56)" opacity=".64"/>
+  <g transform="translate(1358 149) scale(1.04)"><use href="#goldStar" class="flash" style="--phase: -1.950s"/></g>
   <g transform="translate(1475 105) scale(0.9)"><use href="#goldStar" class="pulse" style="--period: 4.9s; --phase: -0.58s"/></g>
   <!-- Ridges and snowfields -->
   <g transform="translate(0 326) scale(1.0 1)">
