@@ -151,14 +151,14 @@
   </g>
   <!-- Lunar halo -->
   <g transform="translate(1130 146)">
-    <ellipse cx="0" cy="0" rx="224" ry="224" fill="url(#light)" opacity="0.76"/>
-    <circle cx="0" cy="0" r="70" fill="none" opacity="0.58" stroke="#ffe5ad"/>
-    <circle cx="0" cy="0" r="93" fill="none" opacity="0.36" stroke="#ffe5ad"/>
-    <circle cx="0" cy="0" r="145" fill="none" opacity="0.22" stroke="#ffe5ad"/>
-    <circle cx="0" cy="0" r="56" fill="#383675" opacity="0.64"/>
-    <path fill="url(#spark)" d="M5 -55.8 A56 56 0 1 0 51 23 A49 49 0 0 1 5 -55.8Z"/>
-    <use href="#star" transform="translate(26 -18) scale(1.22)" fill="#fff4c4" class="pulse"/>
-    <use href="#star" transform="translate(13 -1) scale(0.43)" fill="#fffee4"/>
+    <ellipse cx="-30" cy="22" rx="180" ry="180" fill="url(#light)" opacity="0.54"/>
+    <ellipse cx="-31" cy="22" rx="72" ry="72" fill="url(#light)" opacity="0.38"/>
+    <circle cx="0" cy="0" r="70" fill="none" opacity="0.38" stroke="#ffe5ad"/>
+    <circle cx="0" cy="0" r="93" fill="none" opacity="0.28" stroke="#ffe5ad"/>
+    <circle cx="0" cy="0" r="145" fill="none" opacity="0.16" stroke="#ffe5ad"/>
+    <path fill="url(#spark)" transform="rotate(-34)" d="M0 -56 A56 56 0 0 0 0 56 C-39 48 -39 -48 0 -56Z"/>
+    <use href="#star" transform="translate(62 -52) scale(0.86)" fill="#fff4c4" class="pulse"/>
+    <use href="#star" transform="translate(75 -29) scale(0.38)" fill="#fffee4"/>
     <use href="#star" transform="translate(-93 0) scale(0.82)" fill="#ffe5ad"/>
     <circle cx="0" cy="-70" r="2.6" fill="#ffe5ad"/>
   </g>

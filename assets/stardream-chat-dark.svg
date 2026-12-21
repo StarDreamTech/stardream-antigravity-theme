@@ -155,32 +155,36 @@
       <circle cx="0" cy="0" r="2" fill="#fffde9"/>
       <ellipse cx="0" cy="0" rx="18" ry="10" fill="url(#light)"/>
     </g>
+  </svg>
+  <svg width="100%" height="100%" viewBox="0 0 1440 1000" preserveAspectRatio="xMaxYMid meet">
+    <!-- Keep nearby stars and the meteor in the moon’s coordinate system. -->
+    <path stroke="#e2feff" stroke-width="1.3" stroke-linecap="round" opacity="0.56" d="M1188 288h.1 M1298 393h.1 M1163 177h.1 M1217 261h.1 M1396 362h.1 M1216 426h.1 M1371 409h.1 M1366 148h.1 M1373 25h.1 M1316 8h.1 M1355 115h.1 M1397 48h.1 M1166 365h.1 M1439 292h.1 M1425 284h.1 M1175 70h.1 M1414 249h.1 M1281 122h.1 M1283 67h.1"/>
+    <path stroke="#e2feff" stroke-width="2" stroke-linecap="round" opacity="0.72" d="M1192 157h.1 M1372 430h.1 M1196 159h.1 M1208 308h.1 M1308 42h.1 M1222 187h.1 M1209 84h.1 M1175 233h.1 M1393 148h.1 M1245 413h.1 M1355 271h.1 M1168 429h.1"/>
+    <path stroke="#e2feff" stroke-width="2.9" stroke-linecap="round" opacity="0.83" d="M1416 114h.1 M1312 350h.1"/>
     <g transform="translate(1275 370) rotate(-27)">
       <path fill="url(#ray)" d="M0 -1.5L124 0L0 1.5Z"/>
       <circle cx="0" cy="0" r="2" fill="#fffde9"/>
       <ellipse cx="0" cy="0" rx="18" ry="10" fill="url(#light)"/>
     </g>
-  </svg>
-  <svg width="100%" height="100%" viewBox="0 0 1440 1000" preserveAspectRatio="xMaxYMid meet">
     <!-- Lunar halo -->
     <g transform="translate(1311 208)">
-      <ellipse cx="0" cy="0" rx="224" ry="224" fill="url(#light)" opacity="0.76"/>
-      <circle cx="0" cy="0" r="70" fill="none" opacity="0.58" stroke="#ffe5ad"/>
-      <circle cx="0" cy="0" r="93" fill="none" opacity="0.36" stroke="#ffe5ad"/>
-      <circle cx="0" cy="0" r="145" fill="none" opacity="0.22" stroke="#ffe5ad"/>
-      <circle cx="0" cy="0" r="56" fill="#383675" opacity="0.64"/>
-      <path fill="url(#spark)" d="M5 -55.8 A56 56 0 1 0 51 23 A49 49 0 0 1 5 -55.8Z"/>
-      <use href="#star" transform="translate(26 -18) scale(1.22)" fill="#fff4c4" class="pulse"/>
-      <use href="#star" transform="translate(13 -1) scale(0.43)" fill="#fffee4"/>
+      <ellipse cx="-30" cy="22" rx="180" ry="180" fill="url(#light)" opacity="0.54"/>
+      <ellipse cx="-31" cy="22" rx="72" ry="72" fill="url(#light)" opacity="0.38"/>
+      <circle cx="0" cy="0" r="70" fill="none" opacity="0.38" stroke="#ffe5ad"/>
+      <circle cx="0" cy="0" r="93" fill="none" opacity="0.28" stroke="#ffe5ad"/>
+      <circle cx="0" cy="0" r="145" fill="none" opacity="0.16" stroke="#ffe5ad"/>
+      <path fill="url(#spark)" transform="rotate(-34)" d="M0 -56 A56 56 0 0 0 0 56 C-39 48 -39 -48 0 -56Z"/>
+      <use href="#star" transform="translate(62 -52) scale(0.86)" fill="#fff4c4" class="pulse"/>
+      <use href="#star" transform="translate(75 -29) scale(0.38)" fill="#fffee4"/>
       <use href="#star" transform="translate(-93 0) scale(0.82)" fill="#ffe5ad"/>
       <circle cx="0" cy="-70" r="2.6" fill="#ffe5ad"/>
     </g>
   </svg>
   <svg width="100%" height="100%" viewBox="0 0 1440 1000" preserveAspectRatio="none">
     <!-- Stardust -->
-    <path stroke="#e2feff" stroke-width="1.3" stroke-linecap="round" opacity="0.56" d="M242 703h.1 M66 570h.1 M0 711h.1 M166 348h.1 M1188 288h.1 M1298 393h.1 M1163 177h.1 M103 65h.1 M70 535h.1 M284 402h.1 M228 681h.1 M1217 261h.1 M237 368h.1 M246 216h.1 M80 557h.1 M82 451h.1 M1254 802h.1 M73 401h.1 M1396 362h.1 M1216 426h.1 M89 379h.1 M35 69h.1 M81 104h.1 M1310 603h.1 M183 134h.1 M1371 409h.1 M1421 773h.1 M1205 726h.1 M148 390h.1 M290 204h.1 M96 485h.1 M161 560h.1 M85 634h.1 M203 775h.1 M1226 693h.1 M1366 148h.1 M1373 25h.1 M1316 8h.1 M229 231h.1 M127 18h.1 M1211 468h.1 M119 40h.1 M1248 555h.1 M206 703h.1 M1355 115h.1 M245 688h.1 M239 266h.1 M1364 580h.1 M1397 48h.1 M228 227h.1 M1166 365h.1 M1439 292h.1 M100 308h.1 M91 432h.1 M219 637h.1 M50 238h.1 M1425 284h.1 M1175 70h.1 M1161 770h.1 M205 58h.1 M27 615h.1 M150 357h.1 M1359 461h.1 M1265 566h.1 M1391 507h.1 M82 420h.1 M217 70h.1 M197 99h.1 M1374 589h.1 M125 463h.1 M1414 249h.1 M7 160h.1 M1281 122h.1 M49 698h.1 M1430 554h.1 M1283 67h.1 M157 545h.1 M120 501h.1 M81 655h.1"/>
-    <path stroke="#e2feff" stroke-width="2" stroke-linecap="round" opacity="0.72" d="M86 411h.1 M1289 656h.1 M1369 587h.1 M1192 157h.1 M1372 430h.1 M249 207h.1 M1196 159h.1 M110 312h.1 M107 286h.1 M146 813h.1 M1208 308h.1 M1308 42h.1 M179 105h.1 M1360 519h.1 M258 437h.1 M1222 187h.1 M1341 618h.1 M74 477h.1 M219 169h.1 M1412 646h.1 M197 319h.1 M77 527h.1 M1421 450h.1 M231 791h.1 M238 497h.1 M128 269h.1 M1209 84h.1 M1175 233h.1 M40 379h.1 M1393 148h.1 M1213 703h.1 M1 250h.1 M1245 413h.1 M255 187h.1 M1355 271h.1 M1168 429h.1 M258 553h.1 M198 644h.1"/>
-    <path stroke="#e2feff" stroke-width="2.9" stroke-linecap="round" opacity="0.83" d="M38 426h.1 M1240 757h.1 M184 755h.1 M172 613h.1 M287 109h.1 M1188 551h.1 M98 565h.1 M49 774h.1 M126 341h.1 M271 400h.1 M67 108h.1 M1337 587h.1 M85 523h.1 M1371 784h.1 M135 106h.1 M223 571h.1 M1416 114h.1 M1312 350h.1 M123 621h.1"/>
+    <path stroke="#e2feff" stroke-width="1.3" stroke-linecap="round" opacity="0.56" d="M242 703h.1 M66 570h.1 M0 711h.1 M166 348h.1 M103 65h.1 M70 535h.1 M284 402h.1 M228 681h.1 M237 368h.1 M246 216h.1 M80 557h.1 M82 451h.1 M1254 802h.1 M73 401h.1 M89 379h.1 M35 69h.1 M81 104h.1 M1310 603h.1 M183 134h.1 M1421 773h.1 M1205 726h.1 M148 390h.1 M290 204h.1 M96 485h.1 M161 560h.1 M85 634h.1 M203 775h.1 M1226 693h.1 M229 231h.1 M127 18h.1 M1211 468h.1 M119 40h.1 M1248 555h.1 M206 703h.1 M245 688h.1 M239 266h.1 M1364 580h.1 M228 227h.1 M100 308h.1 M91 432h.1 M219 637h.1 M50 238h.1 M1161 770h.1 M205 58h.1 M27 615h.1 M150 357h.1 M1359 461h.1 M1265 566h.1 M1391 507h.1 M82 420h.1 M217 70h.1 M197 99h.1 M1374 589h.1 M125 463h.1 M7 160h.1 M49 698h.1 M1430 554h.1 M157 545h.1 M120 501h.1 M81 655h.1"/>
+    <path stroke="#e2feff" stroke-width="2" stroke-linecap="round" opacity="0.72" d="M86 411h.1 M1289 656h.1 M1369 587h.1 M249 207h.1 M110 312h.1 M107 286h.1 M146 813h.1 M179 105h.1 M1360 519h.1 M258 437h.1 M1341 618h.1 M74 477h.1 M219 169h.1 M1412 646h.1 M197 319h.1 M77 527h.1 M1421 450h.1 M231 791h.1 M238 497h.1 M128 269h.1 M40 379h.1 M1213 703h.1 M1 250h.1 M255 187h.1 M258 553h.1 M198 644h.1"/>
+    <path stroke="#e2feff" stroke-width="2.9" stroke-linecap="round" opacity="0.83" d="M38 426h.1 M1240 757h.1 M184 755h.1 M172 613h.1 M287 109h.1 M1188 551h.1 M98 565h.1 M49 774h.1 M126 341h.1 M271 400h.1 M67 108h.1 M1337 587h.1 M85 523h.1 M1371 784h.1 M135 106h.1 M223 571h.1 M123 621h.1"/>
     <path fill="none" d="M31 92 87 149 168 103 208 135 238 63" stroke="#fff6c9" stroke-width="1" opacity="0.5"/>
     <circle cx="31" cy="92" r="2.2" fill="#ffe8b3"/>
     <circle cx="87" cy="149" r="2.2" fill="#ffe8b3"/>
