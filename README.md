@@ -60,6 +60,20 @@ git clone https://github.com/StarDreamTech/stardream-antigravity-theme.git "$env
 3. 打开 **New chat** / 首页或任意对话窗口即可看到山谷的昼夜景色。
 4. 随时可在 **Settings > Appearance > Preset** 切换回 `Default`。
 
+## 星伴「星芽」· macOS
+
+![星芽在输入框上方休息、开心跳跃和被拎起来的样子](previews/xingya.png)
+
+星芽会沿着 Antigravity 输入框上沿散步。鼠标靠近时它会停下来看你，单击会眯眼跳起并冒出爱心。按住可以把它拎起来，松手后会落回输入框上沿。右键可暂停或继续散步、重置位置或退出星芽。
+
+主题壁纸以图片加载，无法直接接收鼠标事件。星芽由可选的 macOS 浮窗提供，单独运行，切到其他应用时隐藏。它适用于 Antigravity 的明暗主题，切换预设不会关闭星芽。
+
+1. 安装 Xcode 命令行工具后，在 Finder 中双击 [Start.command](companion/Start.command)，或在仓库根目录执行 `./companion/Start.command`。首次运行会在本地编译。再次运行同一份不会多开。
+2. 切到 Antigravity 的对话页。星芽通过辅助功能接口获取控件位置和尺寸，以便跟随输入框移动、换行和缩放。没有权限时按常规窗口布局估算，侧栏、多行输入或切换到其他页面时可能出现偏差。要精确定位，可在「系统设置 → 隐私与安全性 → 辅助功能」添加本地构建的 `companion/.build/StarDreamXingya.app`。右键可查看当前定位方式。按住 Option 拖动能校准落脚高度，右键选择「重置位置」可恢复默认值。
+3. 退出星芽后可随时双击启动。星芽不设置开机启动，不读取输入文字，不发送网络请求。系统启用「减少动态效果」时保留点击表情和手动拖放。
+
+角色轮廓与嫩芽参考 [Starclip 星芽](https://github.com/StarDreamTech/starclip/blob/main/docs/starpet-design.md) 重绘，见 [MIT 授权](companion/LICENSE-Starclip)。
+
 ## 主题文件
 
 `themes/` 保存配色、语法高亮和各层壁纸的透明度。`assets/` 里的 `home`、`chat` 和 `column` 分别对应首页全景、对话风景和阅读栏底色。`previews/` 中的预览图仅用于说明。
