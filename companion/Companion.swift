@@ -38,6 +38,11 @@ final class PetView: NSView {
     let menu = NSMenu(title: "星芽")
     let label = controller.play?.rail.exact == true ? "星芽 · 跟随输入框" : "星芽 · 按窗口估算位置"
     menu.addItem(withTitle: label, action: nil, keyEquivalent: "")
+    if !AXIsProcessTrusted() {
+      let follow = menu.addItem(
+        withTitle: "开启辅助功能以跟随输入框…", action: #selector(Companion.requestTracking), keyEquivalent: "")
+      follow.target = controller
+    }
     menu.addItem(withTitle: "⌥ 拖动可校准高度", action: nil, keyEquivalent: "")
     menu.addItem(.separator())
     for (title, action) in [
@@ -84,6 +89,10 @@ final class Companion: NSObject, NSApplicationDelegate {
     panel.contentView = view
   }
 
+  @objc func requestTracking() {
+    let prompt = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
+    _ = AXIsProcessTrustedWithOptions([prompt: true] as CFDictionary)
+  }
   @objc func toggleRoam() { roam.toggle() }
   @objc func resetPosition() {
     anchor = 0.87
@@ -121,11 +130,12 @@ final class Companion: NSObject, NSApplicationDelegate {
       return
     }
     update(host)
-    let t = Timer(timeInterval: 0.22, repeats: true) { [weak self] _ in
+    let interval = AXIsProcessTrusted() ? 0.075 : 0.22
+    let t = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
       guard let self else { return }
       if !host.isActive || host.isTerminated { self.refresh() } else { self.update(host) }
     }
-    t.tolerance = 0.035
+    t.tolerance = interval * 0.15
     RunLoop.main.add(t, forMode: .common)
     tracking = t
   }
@@ -137,12 +147,24 @@ final class Companion: NSObject, NSApplicationDelegate {
       return
     }
     missingSince = nil
-    if play == nil { play = Playground(rail, fraction: anchor) } else { play?.resize(rail) }
+    if play == nil || locator.windowChanged {
+      play = Playground(rail, fraction: anchor)
+    } else {
+      play?.resize(rail, animate: animation != nil)
+    }
     if animation == nil {
       previousTime = now
       render()
       panel.orderFrontRegardless()
-      let t = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] _ in self?.render() }
+      let t = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in
+        guard let self else { return }
+        // Keep idle drawing at 30 Hz. Render every tick during a jump or drag.
+        if self.play?.airborne == true || self.play?.held == true
+          || self.now - self.previousTime >= 0.025
+        {
+          self.render()
+        }
+      }
       RunLoop.main.add(t, forMode: .common)
       animation = t
     }
@@ -169,7 +191,8 @@ final class Companion: NSObject, NSApplicationDelegate {
     if panel.frame.origin != origin { panel.setFrameOrigin(origin) }
     view.star = state.pet
     let local = CGPoint(x: pointer.x - origin.x, y: size.height - (pointer.y - origin.y))
-    let pass = !state.held && !view.star.contains(local, in: size)
+    let pass =
+      !state.held && (pointer.y < state.baseline - 2 || !view.star.contains(local, in: size))
     if pass != panel.ignoresMouseEvents { panel.ignoresMouseEvents = pass }
     if reduced, let last = lastStillPose, last.held == state.pet.held, last.happy == state.pet.happy
     {

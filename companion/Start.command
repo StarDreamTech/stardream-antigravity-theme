@@ -9,4 +9,7 @@ if [[ ! -x "$binary" || -n "$(find . -maxdepth 1 \( -name '*.swift' -o -name Inf
   cp Info.plist "$app/Contents/Info.plist"
   codesign --force --sign - "$app"
 fi
+if [[ "${1:-}" == --foreground ]]; then
+  exec "$binary" --foreground
+fi
 open -g "$app"

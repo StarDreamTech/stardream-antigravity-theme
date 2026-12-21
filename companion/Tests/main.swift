@@ -92,6 +92,73 @@ for x in [-500, 1600] {
   event(.leftMouseUp, at: point)
   tick(100)
 }
+// Measured composer frames with and without an attachment, in Cocoa points.
+let empty = Rail(
+  window: rail.window, composer: CGRect(x: 211, y: 24, width: 768, height: 82), exact: true)
+let photo = Rail(
+  window: rail.window, composer: CGRect(x: 211, y: 32, width: 768, height: 118), exact: true)
+var star = Playground(empty, fraction: 0.5)
+func stepStar(_ frames: Int, fps: CGFloat = 60, reduce: Bool = false) {
+  for _ in 0..<frames { star.advance(1 / fps, pointer: pointer, reduce: reduce, roam: false) }
+}
+for fps: CGFloat in [30, 60, 120] {
+  star.resize(photo)
+  expect(star.baseline + star.height == empty.floor, "takeoff at previous position")
+  var peak: CGFloat = 0
+  for _ in 0..<Int(fps) {
+    star.resize(photo)
+    stepStar(1, fps: fps)
+    peak = max(peak, star.height)
+  }
+  expect((8...10).contains(peak) && !star.airborne, "clears the new edge and rests")
+  star.resize(empty)
+  expect(star.height == 44, "no jump cut on attachment removal")
+  stepStar(Int(fps / 10), fps: fps)
+  expect((35...38).contains(star.height), "accelerates downward")
+  var hit = false
+  var rebound: CGFloat = 0
+  for _ in 0..<Int(fps) {
+    stepStar(1, fps: fps)
+    if star.height == 0 && star.pet.stretch < 0 { hit = true }
+    if hit { rebound = max(rebound, star.height) }
+  }
+  expect(
+    (2...6).contains(rebound) && !star.airborne && star.baseline == empty.floor,
+    "soft touchdown, one small bounce and settle")
+}
+star.resize(photo)
+stepStar(5)
+let midair = star.baseline + star.height
+star.resize(empty)
+expect(star.baseline + star.height == midair, "quick removal keeps current position")
+stepStar(3)
+star.resize(photo)
+stepStar(60)
+expect(!star.airborne, "repeated changes settle")
+let shifted = Rail(
+  window: photo.window.offsetBy(dx: 23, dy: 60), composer: photo.composer.offsetBy(dx: 23, dy: 60),
+  exact: true)
+star.resize(shifted)
+expect(!star.airborne && star.baseline == shifted.floor, "window translation follows immediately")
+star.resize(empty, animate: false)
+expect(!star.airborne, "no stale hop after switching apps")
+star.resize(photo)
+stepStar(1, reduce: true)
+expect(!star.airborne && star.baseline == photo.floor, "reduce motion snaps to edge")
+star.begin(at: CGPoint(x: star.center, y: photo.floor + 20))
+star.drag(to: CGPoint(x: star.center, y: photo.floor + 75))
+star.resize(empty)
+expect(star.baseline + star.height == photo.floor + 55, "attachment removal while held")
+star.release()
+stepStar(60)
+expect(!star.airborne && star.baseline == empty.floor, "release onto changed edge")
+star.begin(at: CGPoint(x: star.center, y: empty.floor + 10), calibrate: true)
+star.drag(to: CGPoint(x: star.center, y: empty.floor + 4))
+star.release()
+star.resize(photo)
+stepStar(60)
+expect(star.baseline == photo.floor - 6 && !star.airborne, "keeps manual offset across attachments")
+
 if let target = NSRunningApplication.runningApplications(withBundleIdentifier: hostID).first {
   let locator = ComposerLocator()
   for _ in 0..<4 {
