@@ -72,6 +72,8 @@ git clone https://github.com/StarDreamTech/stardream-antigravity-theme.git "$env
 
 ![添加图片时星芽蹦上去，移除图片时星芽落下并轻轻回弹](previews/xingya-landing.gif)
 
+星芽开启「跟随输入框」后，对话页右上角会出现明暗开关。点太阳切到浅色，点月亮切到深色。标题栏空间不足时，右键点击星芽也能切换。按钮调用 Antigravity 的外观设置，设置窗口可能会短暂出现并自动关闭。侧栏收起时使用 Antigravity 默认的 ⌘, 快捷键打开设置。切换只影响 Antigravity。要恢复跟随系统，请在 Settings → Appearance 中选择 System。
+
 主题壁纸以图片加载，无法直接接收鼠标事件。星芽由可选的 macOS 浮窗提供，单独运行，切到其他应用时隐藏。它适用于 Antigravity 的明暗主题，切换预设不会关闭星芽。
 
 1. 安装 Xcode 命令行工具后，在 Finder 中双击 [Start.command](companion/Start.command)，或在仓库根目录执行 `./companion/Start.command`。首次运行会在本地编译。再次运行同一份不会多开。

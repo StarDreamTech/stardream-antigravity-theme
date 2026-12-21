@@ -33,6 +33,33 @@ func expect(_ ok: Bool, _ text: String) {
   guard ok else { fatalError("Failed: " + text) }
   print("OK", text)
 }
+// The overlay must yield to the app's title and native controls.
+let toolbarWindow = CGRect(x: 2, y: 33, width: 1455, height: 889)
+let controls = [1355, 1387, 1419].map { CGRect(x: 2 + $0, y: 39, width: 28, height: 28) }
+let slot = ThemeToolbar.slot(window: toolbarWindow, controls: controls)
+expect(slot == CGRect(x: 1325, y: 39, width: 28, height: 28), "theme button alongside More actions")
+let title = CGRect(x: 265, y: 39, width: 1085, height: 28)
+expect(
+  ThemeToolbar.slot(window: toolbarWindow, controls: controls + [title]) == nil,
+  "hide when title fills the toolbar")
+expect(
+  ThemeToolbar.slot(window: toolbarWindow, controls: []) == nil, "do not cover an unknown toolbar")
+let compact = CGRect(x: -700, y: 50, width: 680, height: 580)
+let zoomed = CGRect(x: -64, y: 56, width: 32, height: 32)
+expect(
+  ThemeToolbar.slot(window: compact, controls: [zoomed])
+    == CGRect(x: -100, y: 56, width: 32, height: 32), "zoomed toolbar on a second screen")
+expect(
+  !companion.themePanel.canBecomeKey && !companion.themePanel.canBecomeMain,
+  "switch doesn't take focus")
+expect(ThemeMode(classes: ["theme-standalone"]) == nil, "ignore unknown appearance")
+for mode in [ThemeMode.dark, .light] {
+  companion.themeButton.display(mode)
+  expect(
+    companion.themeButton.image != nil && companion.themeButton.toolTip == mode.actionTitle
+      && mode.opposite.opposite == mode, "sun and moon actions")
+}
+
 let originalX = companion.play!.center
 let start = CGPoint(x: originalX, y: rail.floor + 22)
 expect(!panel.canBecomeKey && !panel.canBecomeMain, "no focus change")

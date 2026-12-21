@@ -17,20 +17,20 @@ struct Rail: Equatable {
   func fraction(_ x: CGFloat) -> CGFloat { (clamp(x) - left) / max(1, right - left) }
 }
 
-private func attribute(_ elem: AXUIElement, _ key: String) -> CFTypeRef? {
+func attribute(_ elem: AXUIElement, _ key: String) -> CFTypeRef? {
   var result: CFTypeRef?
   AXUIElementCopyAttributeValue(elem, key as CFString, &result)
   return result
 }
 
-private func element(_ elem: AXUIElement, _ key: String) -> AXUIElement? {
+func element(_ elem: AXUIElement, _ key: String) -> AXUIElement? {
   guard let value = attribute(elem, key), CFGetTypeID(value) == AXUIElementGetTypeID() else {
     return nil
   }
   return (value as! AXUIElement)
 }
 
-private func bounds(_ elem: AXUIElement) -> CGRect? {
+func bounds(_ elem: AXUIElement) -> CGRect? {
   var p = CGPoint.zero
   var s = CGSize.zero
   guard let pos = attribute(elem, "AXPosition"), let size = attribute(elem, "AXSize"),
@@ -47,7 +47,7 @@ final class ComposerLocator {
   private var app: AXUIElement?
   private var field: AXUIElement?
   private(set) var windowChanged = false
-  private var window: AXUIElement?
+  private(set) var window: AXUIElement?
   private var nextScan = 0.0
   private var manualEnabled = false
 

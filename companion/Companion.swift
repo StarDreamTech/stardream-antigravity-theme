@@ -45,6 +45,12 @@ final class PetView: NSView {
     }
     menu.addItem(withTitle: "⌥ 拖动可校准高度", action: nil, keyEquivalent: "")
     menu.addItem(.separator())
+    if controller.play?.rail.exact == true && controller.themeButton.mode != nil {
+      let toggle = menu.addItem(
+        withTitle: controller.themeButton.mode?.actionTitle ?? "切换明暗模式",
+        action: #selector(Companion.toggleTheme), keyEquivalent: "")
+      toggle.target = controller
+    }
     for (title, action) in [
       (controller.roam ? "暂停散步" : "继续散步", #selector(Companion.toggleRoam)),
       ("重置位置", #selector(Companion.resetPosition)),
@@ -63,6 +69,13 @@ final class Companion: NSObject, NSApplicationDelegate {
     styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
   let view = PetView()
   let locator = ComposerLocator()
+  let themeButton = ThemeButton(frame: NSRect(x: 0, y: 0, width: 28, height: 28))
+  let themePanel = PetPanel(
+    contentRect: NSRect(x: 0, y: 0, width: 28, height: 28),
+    styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+  private let theme = ThemeSwitch()
+  private var lastWindow: CGRect?
+  private var nextCheck = 0.0
   var play: Playground?
   var roam = true
   private var anchor: CGFloat = 0.87
@@ -75,18 +88,64 @@ final class Companion: NSObject, NSApplicationDelegate {
 
   override init() {
     super.init()
-    panel.isOpaque = false
-    panel.backgroundColor = .clear
-    panel.level = .floating
-    panel.hasShadow = false
-    panel.hidesOnDeactivate = false
-    panel.isMovable = false
-    panel.isReleasedWhenClosed = false
+    for overlay in [panel, themePanel] {
+      overlay.isOpaque = false
+      overlay.backgroundColor = .clear
+      overlay.level = .floating
+      overlay.hasShadow = false
+      overlay.hidesOnDeactivate = false
+      overlay.isMovable = false
+      overlay.isReleasedWhenClosed = false
+      overlay.collectionBehavior = [
+        .canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle, .transient,
+      ]
+    }
     panel.ignoresMouseEvents = true
-    panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle, .transient]
+    themeButton.target = self
+    themeButton.action = #selector(toggleTheme)
+    themePanel.contentView = themeButton
     view.controller = self
     view.frame = CGRect(origin: .zero, size: panel.frame.size)
     panel.contentView = view
+  }
+
+  @objc func toggleTheme() {
+    guard themeButton.isEnabled, let host = NSWorkspace.shared.frontmostApplication,
+      host.bundleIdentifier == hostID, let win = locator.window, AXIsProcessTrusted()
+    else { return }
+    themeButton.isEnabled = false
+    Task { @MainActor in
+      let switched = await self.theme.toggle(in: host, window: win)
+      self.themeButton.isEnabled = true
+      self.nextCheck = 0
+      if !switched && host.isActive {
+        self.themeButton.toolTip = "未能切换，请检查辅助功能权限或 Antigravity 的外观设置"
+        NSSound.beep()
+      }
+      self.refresh()
+    }
+  }
+
+  private func updateToolbar(_ rail: Rail) {
+    guard rail.exact, let win = locator.window else {
+      themePanel.orderOut(nil)
+      return
+    }
+    guard locator.windowChanged || rail.window != lastWindow || now >= nextCheck else { return }
+    lastWindow = rail.window
+    nextCheck = now + 0.7
+    guard let toolbar = theme.inspect(window: win) else {
+      themePanel.orderOut(nil)
+      return
+    }
+    themeButton.display(toolbar.mode)
+    guard let slot = toolbar.frame, let top = NSScreen.screens.first?.frame.maxY else {
+      themePanel.orderOut(nil)
+      return
+    }
+    let frame = CGRect(x: slot.minX, y: top - slot.maxY, width: slot.width, height: slot.height)
+    if themePanel.frame != frame { themePanel.setFrame(frame, display: true) }
+    if !themePanel.isVisible { themePanel.orderFrontRegardless() }
   }
 
   @objc func requestTracking() {
@@ -116,6 +175,8 @@ final class Companion: NSObject, NSApplicationDelegate {
     play?.release(cancelled: true)
     panel.ignoresMouseEvents = true
     panel.orderOut(nil)
+    themePanel.orderOut(nil)
+    nextCheck = 0
     animation?.invalidate()
     animation = nil
   }
@@ -141,12 +202,14 @@ final class Companion: NSObject, NSApplicationDelegate {
   }
 
   private func update(_ host: NSRunningApplication) {
+    guard !theme.busy else { return }
     guard let rail = locator.locate(host) else {
       if missingSince == nil { missingSince = now }
       if now - (missingSince ?? now) > 0.35 { hide() }
       return
     }
     missingSince = nil
+    updateToolbar(rail)
     if play == nil || locator.windowChanged {
       play = Playground(rail, fraction: anchor)
     } else {
