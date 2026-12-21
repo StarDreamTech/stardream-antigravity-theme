@@ -39,7 +39,6 @@
       <path fill="url(#cloudColor)" d="M-205 9Q-202 3 -176 4 Q-165 -7 -133 -6 Q-123 -33 -94 -23 Q-61 -77 -9 -43 Q20 -28 21 -11 Q42 -24 66 -6 Q96 -13 123 5 L216 11 Q57 20 -205 9Z"/>
       <path fill="#fffdfa" d="M-148 0 Q-138 -29 -95 -20 Q-54 -79 -7 -38 Q-62 -69 -89 -12 Q-122 -28 -148 0M-111 20L51 17L69 20Z"/>
     </g>
-    <path id="swift" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
     <linearGradient id="far" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#8caff1"/>
       <stop offset="50%" stop-color="#e6c2ce"/>
@@ -104,12 +103,42 @@
     </linearGradient>
   </defs>
   <style>
-    @keyframes shimmer { 0%, 100% { opacity: .54 } 50% { opacity: 1 } }
-    .pulse { animation: shimmer 6s ease-in-out infinite }
-    @keyframes sail { from { transform: translate(-3px, 2px) } to { transform: translate(5px, -3px) } }
-    .glide { animation: sail 12s ease-in-out infinite alternate }
+    @keyframes shimmer {
+      0%, 100% { opacity: .36 }
+      50% { opacity: 1 }
+    }
+    .pulse { animation: shimmer 5.6s ease-in-out var(--phase, 0s) infinite }
+
+    @keyframes breeze {
+      from { transform: translate(-32px, 3px) }
+      to   { transform: translate(32px, -3px) }
+    }
+    .cloud { animation: breeze var(--drift) ease-in-out var(--phase) infinite alternate }
+    /* Two wingbeats, then a glide. */
+    @keyframes wings {
+      0%, 18%, 36%, 100% { d: path("M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z") }
+      9%, 27% { d: path("M-21 8 Q-11 -2 0 -1 Q8 -4 22 3 Q10 0 4 1 L-3 6 L-2 2Z") }
+      62% { d: path("M-23 -2 Q-9 -6 0 -1 Q5 -9 21 -10 Q10 -6 4 1 L-3 6 L-2 2Z") }
+    }
+    .swift { animation: wings 4.4s ease-in-out var(--phase) infinite }
+    @keyframes flight {
+      0%   { transform: translate(-116px, 8px); opacity: 0 }
+      12%  { opacity: .83 }
+      38%  { transform: translate(-25px, -6px) }
+      72%  { transform: translate(45px, 4px) }
+      87%  { opacity: .83 }
+      100% { transform: translate(104px, -12px); opacity: 0 }
+    }
+    .flock { animation: flight 22s linear var(--phase) infinite }
+    .distant { animation-duration: 26s }
+    @keyframes sunshine {
+      from { opacity: .5; transform: scale(.92) }
+      to   { opacity: .94; transform: scale(1.09) }
+    }
+    .sunlight { animation: sunshine 7s ease-in-out var(--phase, 0s) infinite alternate }
+
     @media (prefers-reduced-motion: reduce) {
-      .pulse, .glide { animation: none }
+      * { animation: none !important }
     }
   </style>
   <!-- The sky and valley fill the pane. The sun or moon scales uniformly. -->
@@ -127,7 +156,7 @@
   <svg width="100%" height="100%" viewBox="0 0 1440 1000" preserveAspectRatio="xMaxYMid meet">
     <!-- Daybreak -->
     <g transform="translate(1311 208)">
-      <ellipse cx="0" cy="0" rx="224" ry="224" fill="url(#light)" opacity="0.76"/>
+      <ellipse class="sunlight" style="--phase: -2s" cx="0" cy="0" rx="224" ry="224" fill="url(#light)" opacity="0.76"/>
       <circle cx="0" cy="0" r="70" fill="none" opacity="0.58" stroke="#e49348"/>
       <circle cx="0" cy="0" r="93" fill="none" opacity="0.36" stroke="#e49348"/>
       <circle cx="0" cy="0" r="145" fill="none" opacity="0.22" stroke="#e49348"/>
@@ -139,29 +168,45 @@
   <svg width="100%" height="100%" viewBox="0 0 1440 1000" preserveAspectRatio="none">
     <!-- Sunlit clouds -->
     <g opacity=".87">
-      <use href="#cloud" transform="translate(0 162) scale(1.28)"/>
-      <use href="#cloud" transform="translate(221 221) scale(0.76)"/>
-      <use href="#cloud" transform="translate(1422 262) scale(1.03)"/>
-      <use href="#cloud" transform="translate(54 550) scale(0.94)"/>
-      <use href="#cloud" transform="translate(1389 635) scale(0.8)"/>
-      <use href="#cloud" transform="translate(28 607) scale(0.55)"/>
+      <g class="cloud" style="--drift: 27s; --phase: -6s"><use href="#cloud" transform="translate(0 162) scale(1.28)"/></g>
+      <g class="cloud" style="--drift: 36s; --phase: -12s"><use href="#cloud" transform="translate(221 221) scale(0.76)"/></g>
+      <g class="cloud" style="--drift: 31s; --phase: -11s"><use href="#cloud" transform="translate(1422 262) scale(1.03)"/></g>
+      <g class="cloud" style="--drift: 26s; --phase: -5s"><use href="#cloud" transform="translate(54 550) scale(0.94)"/></g>
+      <g class="cloud" style="--drift: 35s; --phase: -9s"><use href="#cloud" transform="translate(1389 635) scale(0.8)"/></g>
+      <g class="cloud" style="--drift: 40s; --phase: -18s"><use href="#cloud" transform="translate(28 607) scale(0.55)"/></g>
     </g>
-    <g fill="#355284" opacity=".83" class="glide">
-      <use href="#swift" transform="translate(63 303) scale(0.65)"/>
-      <use href="#swift" transform="translate(128 262) scale(0.95)"/>
-      <use href="#swift" transform="translate(172 287) scale(0.56)"/>
-      <use href="#swift" transform="translate(204 241) scale(0.39)"/>
-      <use href="#swift" transform="translate(1332 516) scale(0.48)"/>
-      <use href="#swift" transform="translate(1383 473) scale(0.88)"/>
-      <use href="#swift" transform="translate(1412 499) scale(0.33)"/>
+    <g class="flock" style="--phase: -9.9s" fill="#355284" opacity=".83">
+      <g transform="translate(63 303) scale(0.65)">
+        <path class="swift" style="--phase: -0.4s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+      </g>
+      <g transform="translate(128 262) scale(0.95)">
+        <path class="swift" style="--phase: -1.05s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+      </g>
+      <g transform="translate(172 287) scale(0.56)">
+        <path class="swift" style="--phase: -2.7s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+      </g>
+      <g transform="translate(204 241) scale(0.39)">
+        <path class="swift" style="--phase: -1.8s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+      </g>
     </g>
-    <g fill="url(#spark)" class="pulse">
-      <use href="#star" transform="translate(110 80) scale(1.18)"/>
-      <use href="#star" transform="translate(172 132) scale(0.47)"/>
-      <use href="#star" transform="translate(73 422) scale(0.75)"/>
-      <use href="#star" transform="translate(1358 385) scale(1.1)"/>
-      <use href="#star" transform="translate(1311 352) scale(0.55)"/>
-      <use href="#star" transform="translate(118 680) scale(1)"/>
+    <g class="flock distant" style="--phase: -14.6s" fill="#355284" opacity=".83">
+      <g transform="translate(1332 516) scale(0.48)">
+        <path class="swift" style="--phase: -0.82s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+      </g>
+      <g transform="translate(1383 473) scale(0.88)">
+        <path class="swift" style="--phase: -1.6s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+      </g>
+      <g transform="translate(1412 499) scale(0.33)">
+        <path class="swift" style="--phase: -3.1s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+      </g>
+    </g>
+    <g fill="url(#spark)">
+      <use href="#star" class="pulse" style="--phase: -1.5s" transform="translate(110 80) scale(1.18)"/>
+      <use href="#star" class="pulse" style="--phase: -0.4s" transform="translate(172 132) scale(0.47)"/>
+      <use href="#star" class="pulse" style="--phase: -3.5s" transform="translate(73 422) scale(0.75)"/>
+      <use href="#star" class="pulse" style="--phase: -2.1s" transform="translate(1358 385) scale(1.1)"/>
+      <use href="#star" class="pulse" style="--phase: -4.7s" transform="translate(1311 352) scale(0.55)"/>
+      <use href="#star" class="pulse" style="--phase: -0.2s" transform="translate(118 680) scale(1)"/>
     </g>
   </svg>
   <svg width="100%" height="100%" viewBox="0 0 1440 1000" preserveAspectRatio="none">

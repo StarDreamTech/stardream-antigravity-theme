@@ -35,7 +35,6 @@
       <path fill="url(#cloudColor)" d="M-205 9Q-202 3 -176 4 Q-165 -7 -133 -6 Q-123 -33 -94 -23 Q-61 -77 -9 -43 Q20 -28 21 -11 Q42 -24 66 -6 Q96 -13 123 5 L216 11 Q57 20 -205 9Z"/>
       <path fill="#fffdfa" d="M-148 0 Q-138 -29 -95 -20 Q-54 -79 -7 -38 Q-62 -69 -89 -12 Q-122 -28 -148 0M-111 20L51 17L69 20Z"/>
     </g>
-    <path id="swift" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
     <linearGradient id="far" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#8caff1"/>
       <stop offset="50%" stop-color="#e6c2ce"/>
@@ -91,12 +90,52 @@
     </linearGradient>
   </defs>
   <style>
-    @keyframes shimmer { 0%, 100% { opacity: .54 } 50% { opacity: 1 } }
-    .pulse { animation: shimmer 6s ease-in-out infinite }
-    @keyframes sail { from { transform: translate(-3px, 2px) } to { transform: translate(5px, -3px) } }
-    .glide { animation: sail 12s ease-in-out infinite alternate }
+    @keyframes shimmer {
+      0%, 100% { opacity: .36 }
+      50% { opacity: 1 }
+    }
+    .pulse { animation: shimmer 5.6s ease-in-out var(--phase, 0s) infinite }
+
+    @keyframes ripple {
+      from { transform: translateX(-10px) scaleX(.96); opacity: .22 }
+      to   { transform: translateX(12px) scaleX(1.04); opacity: 1 }
+    }
+    .ripples {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ripple 3.4s ease-in-out var(--phase, 0s) infinite alternate;
+    }
+
+    @keyframes breeze {
+      from { transform: translate(-60px, 3px) }
+      to   { transform: translate(60px, -3px) }
+    }
+    .cloud { animation: breeze var(--drift) ease-in-out var(--phase) infinite alternate }
+    /* Two wingbeats, then a glide. */
+    @keyframes wings {
+      0%, 18%, 36%, 100% { d: path("M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z") }
+      9%, 27% { d: path("M-21 8 Q-11 -2 0 -1 Q8 -4 22 3 Q10 0 4 1 L-3 6 L-2 2Z") }
+      62% { d: path("M-23 -2 Q-9 -6 0 -1 Q5 -9 21 -10 Q10 -6 4 1 L-3 6 L-2 2Z") }
+    }
+    .swift { animation: wings 3.2s ease-in-out var(--phase) infinite }
+    @keyframes flight {
+      0%   { transform: translate(-272px, 16px); opacity: 0 }
+      12%  { opacity: .83 }
+      38%  { transform: translate(-64px, -9px) }
+      72%  { transform: translate(110px, 8px) }
+      87%  { opacity: .83 }
+      100% { transform: translate(260px, -28px); opacity: 0 }
+    }
+    .flock { animation: flight 17s linear var(--phase) infinite }
+    .distant { animation-duration: 21s }
+    @keyframes sunshine {
+      from { opacity: .5; transform: scale(.92) }
+      to   { opacity: .94; transform: scale(1.09) }
+    }
+    .sunlight { animation: sunshine 7s ease-in-out var(--phase, 0s) infinite alternate }
+
     @media (prefers-reduced-motion: reduce) {
-      .pulse, .glide { animation: none }
+      * { animation: none !important }
     }
   </style>
   <rect width="1600" height="900" fill="url(#sky)"/>
@@ -107,7 +146,7 @@
   <ellipse cx="816.0" cy="326" rx="850" ry="200" fill="url(#light)" opacity="0.8"/>
   <!-- Daybreak -->
   <g transform="translate(1130 146)">
-    <ellipse cx="0" cy="0" rx="224" ry="224" fill="url(#light)" opacity="0.76"/>
+    <ellipse class="sunlight" style="--phase: -2s" cx="0" cy="0" rx="224" ry="224" fill="url(#light)" opacity="0.76"/>
     <circle cx="0" cy="0" r="70" fill="none" opacity="0.58" stroke="#e49348"/>
     <circle cx="0" cy="0" r="93" fill="none" opacity="0.36" stroke="#e49348"/>
     <circle cx="0" cy="0" r="145" fill="none" opacity="0.22" stroke="#e49348"/>
@@ -117,28 +156,44 @@
   </g>
   <!-- Sunlit clouds -->
   <g opacity=".87">
-    <use href="#cloud" transform="translate(112 141) scale(1.28)"/>
-    <use href="#cloud" transform="translate(315 172) scale(0.52)"/>
-    <use href="#cloud" transform="translate(1445 105) scale(1.18)"/>
-    <use href="#cloud" transform="translate(1298 195) scale(0.78)"/>
-    <use href="#cloud" transform="translate(757 193) scale(0.47)"/>
-    <use href="#cloud" transform="translate(580 222) scale(0.39)"/>
+    <g class="cloud" style="--drift: 17s; --phase: -6s"><use href="#cloud" transform="translate(112 141) scale(1.28)"/></g>
+    <g class="cloud" style="--drift: 26s; --phase: -12s"><use href="#cloud" transform="translate(315 172) scale(0.52)"/></g>
+    <g class="cloud" style="--drift: 21s; --phase: -11s"><use href="#cloud" transform="translate(1445 105) scale(1.18)"/></g>
+    <g class="cloud" style="--drift: 16s; --phase: -5s"><use href="#cloud" transform="translate(1298 195) scale(0.78)"/></g>
+    <g class="cloud" style="--drift: 25s; --phase: -9s"><use href="#cloud" transform="translate(757 193) scale(0.47)"/></g>
+    <g class="cloud" style="--drift: 30s; --phase: -18s"><use href="#cloud" transform="translate(580 222) scale(0.39)"/></g>
   </g>
-  <g fill="#355284" opacity=".83" class="glide">
-    <use href="#swift" transform="translate(425 157) scale(0.54)"/>
-    <use href="#swift" transform="translate(473 96) scale(0.98)"/>
-    <use href="#swift" transform="translate(517 125) scale(0.72)"/>
-    <use href="#swift" transform="translate(582 73) scale(0.56)"/>
-    <use href="#swift" transform="translate(606 105) scale(0.36)"/>
-    <use href="#swift" transform="translate(944 190) scale(0.43)"/>
-    <use href="#swift" transform="translate(989 154) scale(0.63)"/>
+  <g class="flock" style="--phase: -8.35s" fill="#355284" opacity=".83">
+    <g transform="translate(425 157) scale(0.54)">
+      <path class="swift" style="--phase: -0.4s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+    </g>
+    <g transform="translate(473 96) scale(0.98)">
+      <path class="swift" style="--phase: -1.05s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+    </g>
+    <g transform="translate(517 125) scale(0.72)">
+      <path class="swift" style="--phase: -2.7s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+    </g>
+    <g transform="translate(582 73) scale(0.56)">
+      <path class="swift" style="--phase: -1.8s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+    </g>
+    <g transform="translate(606 105) scale(0.36)">
+      <path class="swift" style="--phase: -0.82s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+    </g>
   </g>
-  <g fill="url(#spark)" class="pulse">
-    <use href="#star" transform="translate(250 66) scale(1)"/>
-    <use href="#star" transform="translate(403 123) scale(0.5)"/>
-    <use href="#star" transform="translate(791 71) scale(0.9)"/>
-    <use href="#star" transform="translate(955 105) scale(0.6)"/>
-    <use href="#star" transform="translate(1327 120) scale(1.12)"/>
+  <g class="flock distant" style="--phase: -5.7s" fill="#355284" opacity=".83">
+    <g transform="translate(944 190) scale(0.43)">
+      <path class="swift" style="--phase: -1.6s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+    </g>
+    <g transform="translate(989 154) scale(0.63)">
+      <path class="swift" style="--phase: -3.1s" d="M-23 -6 Q-9 -8 0 -1 Q5 -10 21 -14 Q10 -8 4 1 L-3 6 L-2 2Z"/>
+    </g>
+  </g>
+  <g fill="url(#spark)">
+    <use href="#star" class="pulse" style="--phase: -1.5s" transform="translate(250 66) scale(1)"/>
+    <use href="#star" class="pulse" style="--phase: -0.4s" transform="translate(403 123) scale(0.5)"/>
+    <use href="#star" class="pulse" style="--phase: -3.5s" transform="translate(791 71) scale(0.9)"/>
+    <use href="#star" class="pulse" style="--phase: -2.1s" transform="translate(955 105) scale(0.6)"/>
+    <use href="#star" class="pulse" style="--phase: -4.7s" transform="translate(1327 120) scale(1.12)"/>
   </g>
   <!-- Ridges and snowfields -->
   <g transform="translate(0 326) scale(1.0 1)">
@@ -164,44 +219,50 @@
   <!-- Lake and reflected light -->
   <path fill="url(#lake)" d="M0 326H1600V915H0Z"/>
   <ellipse cx="831" cy="339" rx="470" ry="41" fill="url(#light)" opacity="0.85"/>
-  <path fill="url(#reflection)" d="M801 367l37 1 -37 0Z"/>
-  <path fill="url(#reflection)" d="M745 417l114 1 -114 1Z"/>
-  <path fill="url(#reflection)" d="M807 405l35 1 -35 2Z"/>
-  <path fill="url(#reflection)" d="M565 401l60 1 -60 2Z"/>
-  <path fill="url(#reflection)" d="M726 394l134 1 -134 2Z"/>
-  <path fill="url(#reflection)" d="M564 439l142 1 -142 1Z"/>
-  <path fill="url(#reflection)" d="M608 343l97 1 -97 1Z"/>
-  <path fill="url(#reflection)" d="M594 415l95 1 -95 1Z"/>
-  <path fill="url(#reflection)" d="M851 352l79 1 -79 1Z"/>
-  <path fill="url(#reflection)" d="M647 332l90 1 -90 0Z"/>
-  <path fill="url(#reflection)" d="M671 329l90 1 -90 0Z"/>
-  <path fill="url(#reflection)" d="M590 400l139 1 -139 2Z"/>
-  <path fill="url(#reflection)" d="M871 363l135 1 -135 0Z"/>
-  <path fill="url(#reflection)" d="M1026 444l48 1 -48 1Z"/>
-  <path fill="url(#reflection)" d="M1028 437l58 1 -58 0Z"/>
-  <path fill="url(#reflection)" d="M934 386l73 1 -73 0Z"/>
-  <path fill="url(#reflection)" d="M656 388l123 1 -123 1Z"/>
-  <path fill="url(#reflection)" d="M984 358l86 1 -86 1Z"/>
-  <path fill="url(#reflection)" d="M1038 347l150 1 -150 0Z"/>
-  <path fill="url(#reflection)" d="M948 437l34 1 -34 2Z"/>
-  <path fill="url(#reflection)" d="M955 439l60 1 -60 1Z"/>
-  <path fill="url(#reflection)" d="M984 388l44 1 -44 2Z"/>
-  <path fill="url(#reflection)" d="M716 413l135 1 -135 1Z"/>
-  <path fill="url(#reflection)" d="M527 389l38 1 -38 0Z"/>
-  <path fill="url(#reflection)" d="M1025 440l45 1 -45 0Z"/>
-  <path fill="url(#reflection)" d="M910 378l150 1 -150 2Z"/>
-  <path fill="url(#reflection)" d="M662 378l54 1 -54 1Z"/>
-  <path fill="url(#reflection)" d="M568 416l99 1 -99 1Z"/>
-  <path fill="url(#reflection)" d="M1054 339l137 1 -137 1Z"/>
-  <path fill="url(#reflection)" d="M696 338l43 1 -43 1Z"/>
-  <path fill="url(#reflection)" d="M1014 369l106 1 -106 0Z"/>
-  <path fill="url(#reflection)" d="M958 338l63 1 -63 1Z"/>
-  <path fill="url(#reflection)" d="M616 334l33 1 -33 1Z"/>
-  <path fill="url(#reflection)" d="M900 351l107 1 -107 0Z"/>
-  <path fill="url(#reflection)" d="M604 418l109 1 -109 1Z"/>
-  <path fill="url(#reflection)" d="M967 439l34 1 -34 2Z"/>
-  <path fill="url(#reflection)" d="M1054 344l135 1 -135 0Z"/>
-  <path fill="url(#reflection)" d="M588 439l34 1 -34 0Z"/>
+  <g class="ripples" style="--phase: -1.65s">
+    <path fill="url(#reflection)" d="M801 367l37 1 -37 0Z"/>
+    <path fill="url(#reflection)" d="M565 401l60 1 -60 2Z"/>
+    <path fill="url(#reflection)" d="M608 343l97 1 -97 1Z"/>
+    <path fill="url(#reflection)" d="M647 332l90 1 -90 0Z"/>
+    <path fill="url(#reflection)" d="M871 363l135 1 -135 0Z"/>
+    <path fill="url(#reflection)" d="M934 386l73 1 -73 0Z"/>
+    <path fill="url(#reflection)" d="M1038 347l150 1 -150 0Z"/>
+    <path fill="url(#reflection)" d="M984 388l44 1 -44 2Z"/>
+    <path fill="url(#reflection)" d="M1025 440l45 1 -45 0Z"/>
+    <path fill="url(#reflection)" d="M568 416l99 1 -99 1Z"/>
+    <path fill="url(#reflection)" d="M1014 369l106 1 -106 0Z"/>
+    <path fill="url(#reflection)" d="M900 351l107 1 -107 0Z"/>
+    <path fill="url(#reflection)" d="M1054 344l135 1 -135 0Z"/>
+  </g>
+  <g class="ripples" style="--phase: -0.4s">
+    <path fill="url(#reflection)" d="M745 417l114 1 -114 1Z"/>
+    <path fill="url(#reflection)" d="M726 394l134 1 -134 2Z"/>
+    <path fill="url(#reflection)" d="M594 415l95 1 -95 1Z"/>
+    <path fill="url(#reflection)" d="M671 329l90 1 -90 0Z"/>
+    <path fill="url(#reflection)" d="M1026 444l48 1 -48 1Z"/>
+    <path fill="url(#reflection)" d="M656 388l123 1 -123 1Z"/>
+    <path fill="url(#reflection)" d="M948 437l34 1 -34 2Z"/>
+    <path fill="url(#reflection)" d="M716 413l135 1 -135 1Z"/>
+    <path fill="url(#reflection)" d="M910 378l150 1 -150 2Z"/>
+    <path fill="url(#reflection)" d="M1054 339l137 1 -137 1Z"/>
+    <path fill="url(#reflection)" d="M958 338l63 1 -63 1Z"/>
+    <path fill="url(#reflection)" d="M604 418l109 1 -109 1Z"/>
+    <path fill="url(#reflection)" d="M588 439l34 1 -34 0Z"/>
+  </g>
+  <g class="ripples" style="--phase: -3.2s">
+    <path fill="url(#reflection)" d="M807 405l35 1 -35 2Z"/>
+    <path fill="url(#reflection)" d="M564 439l142 1 -142 1Z"/>
+    <path fill="url(#reflection)" d="M851 352l79 1 -79 1Z"/>
+    <path fill="url(#reflection)" d="M590 400l139 1 -139 2Z"/>
+    <path fill="url(#reflection)" d="M1028 437l58 1 -58 0Z"/>
+    <path fill="url(#reflection)" d="M984 358l86 1 -86 1Z"/>
+    <path fill="url(#reflection)" d="M955 439l60 1 -60 1Z"/>
+    <path fill="url(#reflection)" d="M527 389l38 1 -38 0Z"/>
+    <path fill="url(#reflection)" d="M662 378l54 1 -54 1Z"/>
+    <path fill="url(#reflection)" d="M696 338l43 1 -43 1Z"/>
+    <path fill="url(#reflection)" d="M616 334l33 1 -33 1Z"/>
+    <path fill="url(#reflection)" d="M967 439l34 1 -34 2Z"/>
+  </g>
   <!-- Pine woods -->
   <g transform="translate(0 326) scale(1 1)">
     <path fill="url(#slope)" d="M0 -106 7 -101 15 -90 20 -86 25 -83 30 -80 38 -75 43 -73 50 -69 56 -67 65 -65 72 -67 81 -62 90 -63 94 -61 100 -60 106 -58 114 -54 120 -54 125 -53 130 -54 135 -56 142 -56 146 -54 154 -51 159 -49 164 -48 170 -42 174 -40 178 -37 184 -35 191 -28 198 -24 206 -21 214 -22 220 -20 226 -17 231 -16 237 -15 241 -15 247 -14 251 -16 259 -14 266 -14 272 -18 278 -16 286 -12 293 -10 296 -12 303 -9 307 -6 314 -7 321 -6 328 -8 332 -10 339 -10 344 -8 350 -2 354 1 360 0 367 0 372 1 379 3 386 3 395 8 402 6 408 6 415 7 424 3 431 0 434 0 440 1 444 2 449 2 457 1 465 3 470 7 479 8 488 13 493 13 499 16 502 14 509 14 515 16 522 18 531 26 538 28 545 32 554 35 561 31 568 34 575 33 581 34 585 32 594 31 599 34 604 33 610 34l55 4 l-37 1 -17 2 -138 2 -84 5 H0Z"/>

@@ -111,10 +111,39 @@
     </linearGradient>
   </defs>
   <style>
-    @keyframes shimmer { 0%, 100% { opacity: .54 } 50% { opacity: 1 } }
-    .pulse { animation: shimmer 6s ease-in-out infinite }
+    @keyframes shimmer {
+      0%, 100% { opacity: .36 }
+      50% { opacity: 1 }
+    }
+    .pulse { animation: shimmer 5.6s ease-in-out var(--phase, 0s) infinite }
+
+    /* The outer transform sets each track. The inner group travels along it. */
+    @keyframes streak {
+      0%   { transform: translateX(111px); opacity: 0 }
+      1.4% { opacity: .75 }
+      4%   { opacity: .6 }
+      7%   { transform: translateX(-58px); opacity: 0 }
+      100% { opacity: 0 }
+    }
+    .meteor { animation: streak 24s linear var(--phase, 0s) infinite }
+    @keyframes aurora {
+      0%, 100% { transform: scale(1, .92); opacity: .44 }
+      48% { transform: scale(1.05, 1.03); opacity: .78 }
+    }
+    .curtain { animation: aurora 20s ease-in-out var(--phase, 0s) infinite }
+    @keyframes wave {
+      0%, 100% { d: path("M-5 -70 H1010 V-20 C620 29 505 111 344 122 S161 206 -5 254Z"); opacity: .54 }
+      50% { d: path("M-5 -70 H1010 V-20 C627 116 514 42 341 134 S124 150 -5 225Z"); opacity: .7 }
+    }
+    .wave { animation: wave 16s ease-in-out var(--phase, 0s) infinite }
+    @keyframes glow {
+      from { opacity: .28 }
+      to   { opacity: .77 }
+    }
+    .lantern { animation: glow 4.2s ease-in-out infinite alternate }
+
     @media (prefers-reduced-motion: reduce) {
-      .pulse { animation: none }
+      * { animation: none !important }
     }
   </style>
   <!-- The sky and valley fill the pane. The sun or moon scales uniformly. -->
@@ -134,26 +163,30 @@
     <ellipse cx="155" cy="176" rx="492" ry="118" fill="url(#tint)" opacity="0.72" transform="rotate(-15 155 176)"/>
     <ellipse cx="20" cy="215" rx="310" ry="56" fill="url(#mist)" opacity="0.6" transform="rotate(-25 20 215)"/>
     <g transform="translate(-78 -20) scale(1 1.52)">
-      <path fill="url(#veil)" d="M-5 -70 H1010 V-20 C620 29 505 111 344 122 S161 206 -5 254Z" opacity=".63"/>
-      <path fill="url(#veil)" d="M-5 -85 H722 V-23 C475 115 335 83 243 157 S57 170 -5 214Z" opacity=".49"/>
-      <path fill="url(#veil2)" d="M-5 -40 H900 V-37 C568 130 551 59 356 161 S134 186 -5 303Z" opacity=".65"/>
-      <path fill="url(#veil)" d="M-5 64 H430 V-10 C227 186 136 166 88 221 Q38 281 -5 279Z" opacity=".58"/>
+      <path class="wave" style="--phase: -1s" fill="url(#veil)" d="M-5 -70 H1010 V-20 C620 29 505 111 344 122 S161 206 -5 254Z" opacity=".63"/>
+      <path fill="url(#veil)" class="curtain" style="--phase: -4s" d="M-5 -85 H722 V-23 C475 115 335 83 243 157 S57 170 -5 214Z" opacity=".49"/>
+      <path fill="url(#veil2)" class="curtain" style="--phase: -9s" d="M-5 -40 H900 V-37 C568 130 551 59 356 161 S134 186 -5 303Z" opacity=".65"/>
+      <path fill="url(#veil)" class="curtain" style="--phase: -2s" d="M-5 64 H430 V-10 C227 186 136 166 88 221 Q38 281 -5 279Z" opacity=".58"/>
       <path fill="none" d="M-5 261 C161 219 156 152 359 129 S541 50 751 75" stroke="url(#ribbon)" stroke-width="1.8" opacity="0.64"/>
       <path fill="none" d="M-5 244 C161 192 154 107 406 112 S643 35 823 50" stroke="url(#ribbon)" stroke-width="1" opacity="0.83"/>
     </g>
     <g transform="translate(1440 0) scale(-1 1)">
-      <path fill="url(#veil2)" d="M0 10 C210 120 490 7 788 -52 V-80 H0Z" opacity=".64"/>
+      <path fill="url(#veil2)" class="curtain" style="--phase: -6s" d="M0 10 C210 120 490 7 788 -52 V-80 H0Z" opacity=".64"/>
       <ellipse cx="15" cy="105" rx="320" ry="59" fill="url(#mist)" opacity="0.56" transform="rotate(16 15 105)"/>
     </g>
     <g transform="translate(69 280) rotate(-27)">
-      <path fill="url(#ray)" d="M0 -1.5L235 0L0 1.5Z"/>
-      <circle cx="0" cy="0" r="2" fill="#fffde9"/>
-      <ellipse cx="0" cy="0" rx="18" ry="10" fill="url(#light)"/>
+      <g class="meteor" style="--phase: -22.65s">
+        <path fill="url(#ray)" d="M0 -1.5L235 0L0 1.5Z"/>
+        <circle cx="0" cy="0" r="2" fill="#fffde9"/>
+        <ellipse cx="0" cy="0" rx="18" ry="10" fill="url(#light)"/>
+      </g>
     </g>
     <g transform="translate(161 306) rotate(-27)">
-      <path fill="url(#ray)" d="M0 -1.5L100 0L0 1.5Z"/>
-      <circle cx="0" cy="0" r="2" fill="#fffde9"/>
-      <ellipse cx="0" cy="0" rx="18" ry="10" fill="url(#light)"/>
+      <g class="meteor" style="--phase: -6.55s">
+        <path fill="url(#ray)" d="M0 -1.5L100 0L0 1.5Z"/>
+        <circle cx="0" cy="0" r="2" fill="#fffde9"/>
+        <ellipse cx="0" cy="0" rx="18" ry="10" fill="url(#light)"/>
+      </g>
     </g>
   </svg>
   <svg width="100%" height="100%" viewBox="0 0 1440 1000" preserveAspectRatio="xMaxYMid meet">
@@ -162,9 +195,11 @@
     <path stroke="#e2feff" stroke-width="2" stroke-linecap="round" opacity="0.72" d="M1192 157h.1 M1372 430h.1 M1196 159h.1 M1208 308h.1 M1308 42h.1 M1222 187h.1 M1209 84h.1 M1175 233h.1 M1393 148h.1 M1245 413h.1 M1355 271h.1 M1168 429h.1"/>
     <path stroke="#e2feff" stroke-width="2.9" stroke-linecap="round" opacity="0.83" d="M1416 114h.1 M1312 350h.1"/>
     <g transform="translate(1275 370) rotate(-27)">
-      <path fill="url(#ray)" d="M0 -1.5L124 0L0 1.5Z"/>
-      <circle cx="0" cy="0" r="2" fill="#fffde9"/>
-      <ellipse cx="0" cy="0" rx="18" ry="10" fill="url(#light)"/>
+      <g class="meteor" style="--phase: -14.9s">
+        <path fill="url(#ray)" d="M0 -1.5L124 0L0 1.5Z"/>
+        <circle cx="0" cy="0" r="2" fill="#fffde9"/>
+        <ellipse cx="0" cy="0" rx="18" ry="10" fill="url(#light)"/>
+      </g>
     </g>
     <!-- Lunar halo -->
     <g transform="translate(1311 208)">
@@ -174,7 +209,7 @@
       <circle cx="0" cy="0" r="93" fill="none" opacity="0.28" stroke="#ffe5ad"/>
       <circle cx="0" cy="0" r="145" fill="none" opacity="0.16" stroke="#ffe5ad"/>
       <path fill="url(#spark)" transform="rotate(-34)" d="M0 -56 A56 56 0 0 0 0 56 C-39 48 -39 -48 0 -56Z"/>
-      <use href="#star" transform="translate(62 -52) scale(0.86)" fill="#fff4c4" class="pulse"/>
+      <use href="#star" transform="translate(62 -52) scale(0.86)" fill="#fff4c4" class="pulse" style="--phase: -1.2s"/>
       <use href="#star" transform="translate(75 -29) scale(0.38)" fill="#fffee4"/>
       <use href="#star" transform="translate(-93 0) scale(0.82)" fill="#ffe5ad"/>
       <circle cx="0" cy="-70" r="2.6" fill="#ffe5ad"/>
@@ -199,19 +234,19 @@
     <ellipse cx="87" cy="149" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
     <use href="#star" transform="translate(87 149) scale(0.6)" fill="#fff5c9"/>
     <ellipse cx="208" cy="135" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-    <use href="#star" transform="translate(208 135) scale(1.1)" fill="#fff5c9" class="pulse"/>
+    <use href="#star" transform="translate(208 135) scale(1.1)" fill="#fff5c9" class="pulse" style="--phase: -3.8s"/>
     <ellipse cx="56" cy="414" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
     <use href="#star" transform="translate(56 414) scale(0.88)" fill="#fff5c9"/>
     <ellipse cx="157" cy="543" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-    <use href="#star" transform="translate(157 543) scale(0.6)" fill="#fff5c9" class="pulse"/>
+    <use href="#star" transform="translate(157 543) scale(0.6)" fill="#fff5c9" class="pulse" style="--phase: -0.5s"/>
     <ellipse cx="132" cy="655" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
     <use href="#star" transform="translate(132 655) scale(1.1)" fill="#fff5c9"/>
     <ellipse cx="1380" cy="100" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-    <use href="#star" transform="translate(1380 100) scale(0.88)" fill="#fff5c9" class="pulse"/>
+    <use href="#star" transform="translate(1380 100) scale(0.88)" fill="#fff5c9" class="pulse" style="--phase: -2.8s"/>
     <ellipse cx="1334" cy="469" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
     <use href="#star" transform="translate(1334 469) scale(0.6)" fill="#fff5c9"/>
     <ellipse cx="1303" cy="637" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-    <use href="#star" transform="translate(1303 637) scale(1.1)" fill="#fff5c9" class="pulse"/>
+    <use href="#star" transform="translate(1303 637) scale(1.1)" fill="#fff5c9" class="pulse" style="--phase: -4.7s"/>
   </svg>
   <svg width="100%" height="100%" viewBox="0 0 1440 1000" preserveAspectRatio="none">
     <!-- Ridges and snowfields -->
@@ -428,7 +463,7 @@
       <path fill="none" d="M-26 -41V-46M26 -41V-46M-15 -41V-46 M-2 -41V-46 M12 -41V-46 M-40 -32V-56" stroke="#10153d" stroke-width="1"/>
       <circle cx="-40" cy="-56" r="1.6" fill="#ffd380"/>
       <path fill="#ffd380" d="M-42 -19h5v7h-5Z M-33 -19h5v7h-5Z M-15 -33h4v8h-4Z M-4 -33h4v8h-4Z M8 -33h4v8h-4Z"/>
-      <ellipse cx="-5" cy="-28" rx="24" ry="16" fill="url(#light)" opacity="0.48"/>
+      <ellipse class="lantern" cx="-5" cy="-28" rx="24" ry="16" fill="url(#light)" opacity="0.48"/>
     </g>
     <path fill="#19255a" d="M-59 -3L-11 -2 29 1 43 16H-59Z"/>
   </svg>
