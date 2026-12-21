@@ -13,7 +13,11 @@
 
 ![深空星夜里轮流亮起的星芒和缓慢闪烁的星点](previews/starlight.gif)
 
-[观看 20 秒明暗主题动态预览](previews/stardream-motion.mp4)
+[观看星芽互动与明暗切换演示（16 秒）](previews/stardream-xingya.mp4) · [观看明暗主题动态预览（20 秒）](previews/stardream-motion.mp4)
+
+互动演示使用模拟界面和星芽的实际动画代码。星芽和右上角开关仅支持 macOS。启动星芽并允许辅助功能后，即可在对话页切换明暗。
+
+[星芽夜景图](previews/xingya-night.png) · [星芽晨景图](previews/xingya-day.png)
 
 四张壁纸都使用 SVG 内嵌 CSS，无需脚本或外部素材。支持 `prefers-reduced-motion` 的宿主将「减少动态效果」传给 SVG 时，壁纸会保持静止。
 
@@ -43,7 +47,13 @@
 
 ## 安装
 
-将仓库克隆到 Antigravity 全局插件目录：
+把下面这段话复制给 Antigravity 或能操作本机的 Agent 即可开始安装。
+
+```text
+请按 https://github.com/StarDreamTech/stardream-antigravity-theme 的 README 帮我安装或更新 Antigravity 的星梦主题，保留已有修改，并引导我点击 Apply。如果是 Mac，请帮我编译并启动星芽，指导我开启辅助功能权限，再验证右上角的明暗切换。
+```
+
+也可以手动将仓库克隆到 Antigravity 全局插件目录。
 
 ```bash
 git clone https://github.com/StarDreamTech/stardream-antigravity-theme.git ~/.gemini/config/plugins/stardream-theme
