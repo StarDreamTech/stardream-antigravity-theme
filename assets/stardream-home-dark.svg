@@ -38,6 +38,15 @@
       <stop offset="100%" stop-color="#9ad7ff" stop-opacity="0"/>
     </radialGradient>
     <path id="star" d="M0 -12 Q.8 -1 9 0 Q.8 1 0 12 Q-.8 1 -9 0 Q-.8 -1 0 -12Z"/>
+    <g id="goldStar">
+      <circle r="22" fill="url(#light)" opacity=".88"/>
+      <use href="#star" fill="#fff4bb"/>
+      <circle r="2.3" fill="#fffef8"/>
+    </g>
+    <g id="iceStar">
+      <circle r="12" fill="url(#starlight)"/>
+      <use href="#star" fill="#e5feff" transform="scale(.58)"/>
+    </g>
     <linearGradient id="veil" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#77fbff" stop-opacity="0"/>
       <stop offset="40%" stop-color="#60ece2" stop-opacity=".12"/>
@@ -115,11 +124,31 @@
     </linearGradient>
   </defs>
   <style>
-    @keyframes shimmer {
-      0%, 100% { opacity: .36 }
-      50% { opacity: 1 }
+    /* The outer group fixes the position while rays and glow grow together. */
+    @keyframes flash {
+      0%, 100% { opacity: .28; transform: scale(.52) }
+      7%  { opacity: .53; transform: scale(.74) }
+      13% { opacity: 1; transform: scale(1.68) }
+      20% { opacity: .92; transform: scale(1.33) }
+      38% { opacity: .53; transform: scale(.83) }
+      66% { opacity: .2; transform: scale(.48) }
+      83% { opacity: .43; transform: scale(.68) }
     }
-    .pulse { animation: shimmer 5.6s ease-in-out var(--phase, 0s) infinite }
+    .flash { animation: flash var(--period) ease-in-out var(--phase) infinite }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: .31; transform: scale(.67) }
+      48% { opacity: 1; transform: scale(1.14) }
+    }
+    .pulse { animation: shimmer var(--period) ease-in-out var(--phase) infinite }
+
+    @keyframes glint {
+      0%, 100% { opacity: .17 }
+      18% { opacity: 1 }
+      44% { opacity: .39 }
+      70% { opacity: .65 }
+    }
+    .glint { animation: glint var(--period) ease-in-out var(--phase) infinite }
 
     @keyframes twinkle {
       0%, 100% { opacity: .32 }
@@ -233,7 +262,7 @@
       <path opacity=".62" d="M-8 30 L-24 14 L-6 29 L-4 8 L-4 29 L21 16 L-3 31 L9 42 L-6 33 L-9 42 L-8 33 L-22 36Z"/>
       <circle cx="-6" cy="31" r="2.8"/>
     </g>
-    <use href="#star" transform="translate(62 -52) scale(.86)" fill="#fff4c4" class="pulse" style="--phase: -1.2s"/>
+    <g transform="translate(62 -52) scale(0.76)"><use href="#goldStar" class="flash" style="--period: 4.04s; --phase: -2.95s"/></g>
     <use href="#star" transform="translate(75 -29) scale(.38)" fill="#fffee4"/>
     <use href="#star" transform="translate(-93 0) scale(.82)" fill="#ffe5ad"/>
   </g>
@@ -244,29 +273,23 @@
       <path stroke-width="2" stroke-opacity="0.72" d="M643 161h.1 M179 52h.1 M1138 270h.1 M338 249h.1 M204 49h.1 M1582 59h.1 M1461 271h.1 M1567 170h.1 M374 135h.1 M198 257h.1 M1430 46h.1 M535 71h.1 M98 223h.1 M800 116h.1 M808 21h.1 M1143 57h.1 M1039 98h.1"/>
       <path stroke-width="2.9" stroke-opacity="0.83" d="M736 50h.1 M1023 15h.1 M324 180h.1 M733 256h.1 M313 137h.1 M417 224h.1 M1379 148h.1 M839 142h.1"/>
     </g>
-    <g class="twinkle" style="--period: 3.4s; --phase: -1.25s">
+    <g class="glint" style="--period: 1.68s; --phase: -1.25s">
       <path stroke-width="1.3" stroke-opacity="0.56" d="M1406 134h.1 M706 144h.1 M1071 71h.1 M552 84h.1 M368 59h.1 M1116 78h.1 M82 225h.1 M340 127h.1 M547 20h.1 M923 204h.1 M408 24h.1 M203 181h.1 M1471 194h.1 M463 31h.1 M1406 230h.1 M102 29h.1 M623 57h.1 M497 94h.1 M444 205h.1 M973 194h.1 M1036 81h.1 M694 12h.1 M1350 35h.1 M1307 37h.1 M141 49h.1 M7 80h.1 M1361 224h.1 M179 246h.1 M1532 20h.1 M1331 156h.1 M430 233h.1 M940 219h.1 M624 164h.1 M479 36h.1"/>
       <path stroke-width="2" stroke-opacity="0.72" d="M1286 268h.1 M907 20h.1 M1077 193h.1 M515 116h.1 M638 19h.1 M994 32h.1 M722 116h.1 M116 174h.1 M1168 214h.1 M57 90h.1 M1510 234h.1 M219 204h.1 M1280 215h.1 M456 16h.1 M1046 190h.1 M1312 175h.1 M1400 260h.1"/>
-      <circle cx="417" cy="158" r="8" fill="url(#starlight)" stroke="none"/>
       <circle cx="1390" cy="108" r="8" fill="url(#starlight)" stroke="none"/>
       <circle cx="344" cy="154" r="8" fill="url(#starlight)" stroke="none"/>
-      <circle cx="1220" cy="125" r="8" fill="url(#starlight)" stroke="none"/>
       <path stroke-width="2.9" stroke-opacity="0.83" d="M417 158h.1 M1444 11h.1 M1390 108h.1 M230 145h.1 M344 154h.1 M1492 260h.1 M1220 125h.1"/>
     </g>
-    <g class="twinkle" style="--period: 4.3s; --phase: -3.1s">
+    <g class="glint" style="--period: 2.46s; --phase: -3.1s">
       <path stroke-width="1.3" stroke-opacity="0.56" d="M409 16h.1 M440 196h.1 M805 117h.1 M943 105h.1 M736 270h.1 M109 228h.1 M1254 226h.1 M1006 213h.1 M208 172h.1 M580 171h.1 M971 156h.1 M566 265h.1 M1431 219h.1 M36 106h.1 M1395 219h.1 M80 251h.1 M863 196h.1 M1480 57h.1 M1415 237h.1 M1394 162h.1 M100 154h.1 M476 196h.1 M545 64h.1 M714 189h.1 M199 147h.1 M1074 10h.1 M480 130h.1 M934 216h.1 M1310 116h.1 M794 252h.1 M1528 215h.1 M322 19h.1 M515 109h.1 M1580 154h.1"/>
       <path stroke-width="2" stroke-opacity="0.72" d="M915 269h.1 M1262 94h.1 M649 84h.1 M38 234h.1 M1055 225h.1 M539 85h.1 M40 189h.1 M1265 222h.1 M258 83h.1 M932 9h.1 M242 75h.1 M533 153h.1 M503 12h.1 M216 160h.1 M1473 99h.1 M190 97h.1 M1002 106h.1"/>
-      <circle cx="272" cy="134" r="8" fill="url(#starlight)" stroke="none"/>
       <circle cx="788" cy="6" r="8" fill="url(#starlight)" stroke="none"/>
-      <circle cx="711" cy="203" r="8" fill="url(#starlight)" stroke="none"/>
       <circle cx="277" cy="148" r="8" fill="url(#starlight)" stroke="none"/>
       <path stroke-width="2.9" stroke-opacity="0.83" d="M272 134h.1 M225 254h.1 M788 6h.1 M575 173h.1 M711 203h.1 M691 170h.1 M277 148h.1 M230 31h.1"/>
     </g>
     <g class="twinkle" style="--period: 5.2s; --phase: -0.45s">
       <path stroke-width="1.3" stroke-opacity="0.56" d="M1140 0h.1 M1163 88h.1 M459 97h.1 M902 193h.1 M989 159h.1 M328 2h.1 M876 18h.1 M637 223h.1 M399 163h.1 M1361 110h.1 M1429 40h.1 M778 179h.1 M1406 262h.1 M797 234h.1 M163 110h.1 M477 274h.1 M848 176h.1 M454 241h.1 M966 141h.1 M390 190h.1 M479 173h.1 M669 150h.1 M1161 51h.1 M310 230h.1 M797 31h.1 M1002 5h.1 M26 12h.1 M23 33h.1 M417 211h.1 M272 178h.1 M249 103h.1 M1196 79h.1 M842 26h.1"/>
       <path stroke-width="2" stroke-opacity="0.72" d="M468 218h.1 M1503 259h.1 M1468 18h.1 M865 167h.1 M295 73h.1 M603 42h.1 M986 60h.1 M1445 0h.1 M1046 135h.1 M852 180h.1 M365 43h.1 M547 65h.1 M1548 227h.1 M1350 191h.1 M765 33h.1 M5 129h.1 M187 37h.1"/>
-      <circle cx="635" cy="181" r="8" fill="url(#starlight)" stroke="none"/>
-      <circle cx="484" cy="34" r="8" fill="url(#starlight)" stroke="none"/>
       <circle cx="212" cy="63" r="8" fill="url(#starlight)" stroke="none"/>
       <circle cx="971" cy="66" r="8" fill="url(#starlight)" stroke="none"/>
       <path stroke-width="2.9" stroke-opacity="0.83" d="M635 181h.1 M214 204h.1 M484 34h.1 M1484 131h.1 M212 63h.1 M1588 74h.1 M971 66h.1 M1224 136h.1"/>
@@ -284,12 +307,18 @@
       <path stroke-width="1.3" stroke-opacity="0.56" d="M697 164h.1 M957 25h.1 M456 249h.1 M1362 130h.1 M195 61h.1 M1114 212h.1 M1396 181h.1 M758 8h.1 M269 139h.1 M781 88h.1 M85 245h.1 M1373 12h.1 M660 35h.1 M341 195h.1 M481 242h.1 M581 51h.1 M532 24h.1 M747 111h.1 M572 250h.1 M605 275h.1 M960 65h.1 M897 119h.1 M1508 6h.1 M1597 20h.1 M450 124h.1 M608 193h.1 M1321 243h.1 M157 272h.1 M125 21h.1 M892 217h.1 M1041 174h.1 M320 34h.1 M1409 187h.1"/>
       <path stroke-width="2" stroke-opacity="0.72" d="M1311 123h.1 M735 82h.1 M258 218h.1 M512 54h.1 M599 128h.1 M659 57h.1 M697 119h.1 M230 74h.1 M600 63h.1 M1055 132h.1 M389 275h.1 M1557 123h.1 M790 275h.1 M683 67h.1 M372 259h.1 M1155 55h.1 M1242 199h.1"/>
       <circle cx="832" cy="167" r="8" fill="url(#starlight)" stroke="none"/>
-      <circle cx="1480" cy="75" r="8" fill="url(#starlight)" stroke="none"/>
-      <circle cx="914" cy="256" r="8" fill="url(#starlight)" stroke="none"/>
-      <circle cx="794" cy="167" r="8" fill="url(#starlight)" stroke="none"/>
       <path stroke-width="2.9" stroke-opacity="0.83" d="M832 167h.1 M801 192h.1 M1480 75h.1 M1515 49h.1 M914 256h.1 M448 262h.1 M794 167h.1 M1545 97h.1"/>
     </g>
   </g>
+  <g transform="translate(417 158) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.17s; --phase: -1.83s"/></g>
+  <g transform="translate(1220 125) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.75s; --phase: -0.91s"/></g>
+  <g transform="translate(272 134) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.6s; --phase: -1.25s"/></g>
+  <g transform="translate(711 203) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.45s; --phase: -0.07s"/></g>
+  <g transform="translate(484 34) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.21s; --phase: -1.30s"/></g>
+  <g transform="translate(635 181) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.71s; --phase: -1.59s"/></g>
+  <g transform="translate(914 256) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.3s; --phase: -1.82s"/></g>
+  <g transform="translate(1480 75) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.83s; --phase: -1.25s"/></g>
+  <g transform="translate(794 167) scale(1)"><use href="#iceStar" class="flash" style="--period: 2.51s; --phase: -0.46s"/></g>
   <path fill="none" d="M454 87 502 142 585 115 634 138 651 91 735 42" stroke="#fff6c9" stroke-width="1" opacity="0.5"/>
   <circle cx="454" cy="87" r="2.2" fill="#ffe8b3"/>
   <circle cx="502" cy="142" r="2.2" fill="#ffe8b3"/>
@@ -302,24 +331,15 @@
   <circle cx="1358" cy="149" r="2.2" fill="#ffe8b3"/>
   <circle cx="1475" cy="105" r="2.2" fill="#ffe8b3"/>
   <circle cx="1522" cy="179" r="2.2" fill="#ffe8b3"/>
-  <ellipse cx="92" cy="133" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-  <use href="#star" transform="translate(92 133) scale(0.6)" fill="#fff5c9"/>
-  <ellipse cx="352" cy="119" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-  <use href="#star" transform="translate(352 119) scale(1.1)" fill="#fff5c9" class="pulse" style="--phase: -3.8s"/>
-  <ellipse cx="502" cy="142" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-  <use href="#star" transform="translate(502 142) scale(0.88)" fill="#fff5c9"/>
-  <ellipse cx="651" cy="91" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-  <use href="#star" transform="translate(651 91) scale(0.6)" fill="#fff5c9" class="pulse" style="--phase: -0.5s"/>
-  <ellipse cx="841" cy="174" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-  <use href="#star" transform="translate(841 174) scale(1.1)" fill="#fff5c9"/>
-  <ellipse cx="994" cy="73" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-  <use href="#star" transform="translate(994 73) scale(0.88)" fill="#fff5c9" class="pulse" style="--phase: -2.8s"/>
-  <ellipse cx="1126" cy="231" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-  <use href="#star" transform="translate(1126 231) scale(0.6)" fill="#fff5c9"/>
-  <ellipse cx="1358" cy="149" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-  <use href="#star" transform="translate(1358 149) scale(1.1)" fill="#fff5c9" class="pulse" style="--phase: -4.7s"/>
-  <ellipse cx="1475" cy="105" rx="20" ry="20" fill="url(#light)" opacity="0.6"/>
-  <use href="#star" transform="translate(1475 105) scale(0.88)" fill="#fff5c9"/>
+  <g transform="translate(92 133) scale(0.75)"><use href="#goldStar" class="pulse" style="--period: 4.6s; --phase: -0.71s"/></g>
+  <g transform="translate(352 119) scale(1.05)"><use href="#goldStar" class="flash" style="--period: 2.95s; --phase: -0.22s"/></g>
+  <g transform="translate(502 142) scale(0.9)"><use href="#goldStar" class="pulse" style="--period: 4.2s; --phase: -1.07s"/></g>
+  <g transform="translate(651 91) scale(0.86)"><use href="#goldStar" class="flash" style="--period: 3.6s; --phase: -2.02s"/></g>
+  <g transform="translate(841 174) scale(1.02)"><use href="#goldStar" class="flash" style="--period: 3.18s; --phase: -2.45s"/></g>
+  <g transform="translate(994 73) scale(0.88)"><use href="#goldStar" class="pulse" style="--period: 5.2s; --phase: -4.60s"/></g>
+  <g transform="translate(1126 231) scale(0.75)"><use href="#goldStar" class="flash" style="--period: 3.8s; --phase: -1.71s"/></g>
+  <g transform="translate(1358 149) scale(1.04)"><use href="#goldStar" class="flash" style="--period: 2.68s; --phase: -2.42s"/></g>
+  <g transform="translate(1475 105) scale(0.9)"><use href="#goldStar" class="pulse" style="--period: 4.9s; --phase: -0.58s"/></g>
   <!-- Ridges and snowfields -->
   <g transform="translate(0 326) scale(1.0 1)">
     <path fill="url(#far)" d="M0 -123 6 -121 11 -122 19 -125 23 -127 30 -125 39 -122 44 -119 51 -125 55 -125 63 -126 68 -125 72 -126 78 -124 84 -121 90 -120 97 -116 106 -115 113 -118 117 -117 126 -115 132 -109 136 -107 145 -100 152 -99 157 -97 163 -93 170 -95 176 -92 181 -91 188 -89 192 -89 199 -87 204 -89 211 -90 215 -88 221 -90 228 -93 236 -92 245 -94 253 -101 257 -103 265 -105 274 -106 280 -107 285 -105 290 -104 298 -104 307 -102 314 -106 318 -106 326 -107 334 -113 338 -113 346 -107 354 -108 359 -105 366 -107 371 -109 378 -108 387 -103 393 -106 396 -104 403 -103 412 -95 417 -95 423 -92 428 -86 436 -81 444 -81 450 -81 459 -77 466 -79 472 -76 479 -74 482 -72 489 -66 495 -66 503 -62 510 -60 515 -54 522 -47 526 -43 532 -42 540 -48 545 -54 551 -54 556 -59 565 -60 570 -61 576 -63 582 -62 590 -61 597 -65 604 -68 613 -70 620 -67 629 -68 634 -67 643 -69 652 -71 658 -73 664 -75 669 -75 675 -72 684 -73 689 -78 695 -80 699 -83 706 -86 713 -79 718 -77 727 -71 732 -72 737 -75 744 -76 749 -75 756 -74 762 -72 768 -67 772 -67 781 -62 786 -59 792 -57 797 -53 806 -55 811 -59 817 -61 826 -65 831 -68 836 -71 843 -71 852 -72 856 -71 862 -68 869 -68 873 -72 877 -71 884 -75 890 -80 897 -79 905 -79 910 -79 916 -76 921 -74 926 -71 932 -72 937 -67 942 -65 948 -64 956 -59 964 -50 972 -55 981 -57 989 -65 993 -67 999 -72 1005 -73 1012 -73 1018 -71 1027 -75 1031 -75 1039 -80 1045 -84 1051 -87 1058 -93 1062 -91 1069 -89 1075 -90 1080 -91 1087 -93 1092 -89 1097 -89 1106 -87 1112 -87 1121 -89 1128 -85 1132 -84 1135 -84 1142 -84 1150 -77 1155 -76 1160 -74 1167 -75 1175 -77 1183 -73 1189 -73 1193 -74 1197 -75 1204 -78 1212 -80 1216 -79 1224 -78 1231 -78 1235 -76 1240 -76 1247 -73 1251 -73 1257 -75 1266 -79 1273 -77 1279 -78 1288 -77 1294 -81 1303 -88 1310 -90 1315 -95 1321 -97 1330 -102 1338 -110 1345 -112 1351 -115 1358 -112 1365 -114 1372 -117 1376 -119 1382 -121 1386 -123 1393 -121 1399 -119 1404 -117 1411 -120 1418 -121 1422 -119 1430 -121 1436 -124 1440 -127 1448 -130 1453 -137 1460 -140 1468 -141 1477 -144 1482 -142 1488 -141 1494 -140 1498 -136 1504 -137 1511 -137 1514 -138 1520 -136 1525 -133 1531 -131 1535 -128 1543 -123 1550 -120 1556 -119 1564 -116 1569 -117 1574 -117 1580 -113 1587 -113 1595 -110 1600 -105V4H0Z"/>
